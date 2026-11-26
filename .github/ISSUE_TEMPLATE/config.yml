@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: "Ativar licença grátis"
+    url: https://tutoria.br5.com.br/vero-hub/ativar
+    about: "Ative sua licença grátis de 365 dias. Dúvidas sobre licença vão aqui, não em issues."
+  - name: "Instalação profissional (opcional)"
+    url: https://tutoria.br5.com.br/produtos/vero-antigravity-hub
+    about: "Instalação profissional opcional, feita pela equipe."
+  - name: "Canal no YouTube"
+    url: https://www.youtube.com/@SamucaTutoriais
+    about: "Tutoriais e novidades sobre o Vero Hub."

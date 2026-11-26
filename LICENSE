@@ -1,0 +1,59 @@
+Vero Hub - Licença de Uso Gratuito (Freeware)
+Copyright (c) 2026 Samuel de Sousa Santos. Todos os direitos reservados.
+
+English summary: Vero Hub is free to use (personal or commercial) under a free
+license. It is not open source: you may not sell, modify, redistribute,
+reverse engineer or remove the author's credits, except where the law allows.
+Third-party components keep their own licenses (THIRD_PARTY_NOTICES.md).
+Provided "as is", without warranty. The Portuguese text below governs.
+
+1. CONCESSÃO
+   O autor concede a você, gratuitamente, uma licença não exclusiva e
+   intransferível para instalar e usar o Vero Hub em computadores seus ou da sua
+   organização, para fins pessoais ou comerciais.
+
+2. ATIVAÇÃO
+   Depois do período de avaliação, algumas funções exigem uma licença gratuita
+   emitida no portal oficial (tutoria.br5.com.br). O arquivo de licença é pessoal,
+   identifica o titular e não deve ser compartilhado.
+
+3. O QUE NÃO É PERMITIDO
+   a) vender, alugar, sublicenciar ou cobrar pelo Vero Hub;
+   b) distribuir o programa, modificado ou não, fora dos canais oficiais sem
+      autorização escrita do autor;
+   c) modificar, descompilar ou fazer engenharia reversa, exceto quando a lei
+      permitir expressamente;
+   d) contornar, desativar ou falsificar a ativação ou a licença;
+   e) remover ou alterar avisos de autoria, marca ou créditos.
+
+4. COMPONENTES DE TERCEIROS
+   O Vero Hub inclui componentes de terceiros, regidos pelas próprias licenças,
+   listadas em THIRD_PARTY_NOTICES.md. Para esses componentes, aquelas licenças
+   prevalecem sobre esta. O código que o projeto de Muriel Gasparini publicou sob
+   a licença MIT continua sob a licença MIT.
+
+5. SERVIÇOS E CONTAS DE TERCEIROS
+   O Vero Hub não é afiliado ao Google nem a outros provedores. "Google" e
+   "Antigravity" são marcas de seus titulares. Você é responsável por cumprir os
+   termos de uso das contas e dos serviços que configurar no programa.
+
+6. PRIVACIDADE
+   O Vero Hub roda no seu computador e não envia telemetria. Ele se conecta
+   apenas aos serviços que você configurar.
+
+7. SEM GARANTIA
+   O programa é fornecido "no estado em que se encontra", sem garantia de
+   qualquer tipo, expressa ou implícita, inclusive de adequação a um fim
+   específico ou de funcionamento sem interrupções.
+
+8. LIMITAÇÃO DE RESPONSABILIDADE
+   Na máxima extensão permitida pela lei, o autor não responde por danos diretos
+   ou indiretos decorrentes do uso ou da impossibilidade de uso do programa,
+   inclusive perda de dados, de cotas ou de acesso a contas.
+
+9. TÉRMINO
+   Esta licença termina automaticamente se você descumprir qualquer condição.
+   Nesse caso, você deve parar de usar o programa e apagar suas cópias.
+
+10. LEI APLICÁVEL
+    Esta licença é regida pelas leis da República Federativa do Brasil.

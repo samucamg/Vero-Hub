@@ -1,0 +1,43 @@
+name: Sugestão de melhoria
+description: Sugira uma ideia, melhoria ou nova funcionalidade para o Vero Hub
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Obrigado por sugerir uma melhoria para o Vero Hub!
+
+        Relatos em inglês também são bem-vindos / English reports are welcome.
+
+        **Privacidade:** não inclua e-mails, chaves de API ou tokens no texto nem nas capturas de tela.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problema
+      description: Sua sugestão se relaciona a um problema? Descreva-o com clareza.
+      placeholder: Eu fico frustrado quando...
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Solução proposta
+      description: Descreva a solução que você gostaria de ver implementada.
+      placeholder: Adicionar um botão no painel para...
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternativas consideradas
+      description: Descreva outras soluções ou funcionalidades que você considerou.
+      placeholder: Eu tentei fazer isso por...
+
+  - type: textarea
+    id: additional-context
+    attributes:
+      label: Contexto adicional
+      description: Inclua qualquer outro contexto, esboços ou capturas de tela sobre a sugestão.

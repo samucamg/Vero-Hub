@@ -1,0 +1,65 @@
+name: Relatório de bug
+description: Relate um bug reproduzível ou um comportamento inesperado no Vero Hub
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Obrigado por reservar um tempo para relatar um problema! Antes de abrir um novo, veja se ele já não existe nas issues.
+
+        Relatos em inglês também são bem-vindos / English reports are welcome.
+
+        **Privacidade:** antes de colar qualquer coisa, remova e-mails, chaves de API, tokens e caminhos de pastas pessoais (por exemplo `C:\Users\...`).
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Descrição do bug
+      description: Descreva de forma clara e objetiva o que está acontecendo.
+      placeholder: Quando eu abro o Vero Hub com duas contas...
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Passos para reproduzir
+      description: Passos para reproduzir o comportamento.
+      placeholder: |
+        1. Abra o atalho "Vero Hub"
+        2. Chegue ao limite de cota na conta A
+        3. Veja o erro ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Comportamento esperado
+      description: O que você esperava que acontecesse.
+      placeholder: O Vero Hub deveria trocar para a conta B e continuar a tarefa.
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Informações do ambiente
+      description: Versões e detalhes da sua instalação.
+      value: |
+        - Versão do Windows: [ex.: Windows 11 23H2]
+        - Versão do Vero Hub: [mostrada no topo do painel, ao lado do título]
+        - Google Antigravity: [ ] 2.0 (app/CLI)  [ ] IDE  -- versão: [ex.: 2.0.x]
+        - Tipos de conta em uso: [ ] Free  [ ] PRO
+        - Provedores externos usados (OmniRoute, Ollama, outro): [opcional]
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Trecho do log
+      description: >-
+        Linhas relevantes do "Fluxo de eventos do proxy ao vivo" do painel (use o botão "Copy" e cole só a parte relevante).
+        Remova e-mails, chaves de API e tokens antes de colar.
+      render: shell
