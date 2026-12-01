@@ -1,3 +1,5 @@
+<p align="center"><sub>First public release in preparation · <a href="https://tutoria.br5.com.br/vero-hub/lista?origem=github">join the waiting list</a></sub></p>
+
 <p align="center">
   <img src="assets/hero.png" alt="Vero Hub: many Free and PRO accounts feeding one hub that delivers continuous quota to the editor" width="100%"/>
 </p>
@@ -12,11 +14,6 @@
 
 <p align="center">
   <a href="../README.md">🇧🇷 Português (Brasil)</a> · 🇺🇸 English
-</p>
-
-<p align="center">
-  <a href="https://github.com/samucamg/Vero-Hub/releases/latest"><img src="https://img.shields.io/github/v/release/samucamg/Vero-Hub?style=for-the-badge&label=Download%20for%20Windows&color=0ea5e9" alt="Download for Windows"/></a>
-  <a href="https://github.com/samucamg/Vero-Hub/releases"><img src="https://img.shields.io/github/downloads/samucamg/Vero-Hub/total?style=for-the-badge&label=Downloads&color=0ea5e9" alt="Downloads"/></a>
 </p>
 
 ---
@@ -125,7 +122,11 @@ The key is stored **encrypted** on this computer (DPAPI on Windows) and is never
   <img src="assets/instalar-3-passos.png" alt="Three steps: download the zip, double-click Instalar.bat, use the shortcut and add your account" width="90%"/>
 </p>
 
-1. **Download** `Vero-Hub_..._windows_amd64.zip` from the **[Releases](https://github.com/samucamg/Vero-Hub/releases/latest)** page.
+The first public release is not out yet. **[Join the waiting list](https://tutoria.br5.com.br/vero-hub/lista?origem=github)** to get your invite as soon as it ships.
+
+Step by step, once the release is available:
+
+1. **Download** `Vero-Hub_..._windows_amd64.zip`.
 2. **Extract** it and **double-click `Instalar.bat`**. It installs into your user folder (no administrator needed) and creates the **"Vero Hub"** shortcut on the **Desktop** and in the **Start Menu**.
 3. The dashboard opens by itself. Click **Add Account** and sign in with your Google accounts (free and paid). Done.
 

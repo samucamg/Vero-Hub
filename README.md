@@ -1,3 +1,5 @@
+<p align="center"><sub>Primeira versão pública em preparação · <a href="https://tutoria.br5.com.br/vero-hub/lista?origem=github">entre na lista de espera</a></sub></p>
+
 <p align="center">
   <img src="docs/assets/hero.png" alt="Vero Hub: várias contas Free e PRO alimentando um único hub que entrega cota contínua ao editor" width="100%"/>
 </p>
@@ -12,11 +14,6 @@
 
 <p align="center">
   🇧🇷 Português (Brasil) · <a href="docs/README.en.md">🇺🇸 English</a>
-</p>
-
-<p align="center">
-  <a href="https://github.com/samucamg/Vero-Hub/releases/latest"><img src="https://img.shields.io/github/v/release/samucamg/Vero-Hub?style=for-the-badge&label=Baixar%20para%20Windows&color=0ea5e9" alt="Baixar para Windows"/></a>
-  <a href="https://github.com/samucamg/Vero-Hub/releases"><img src="https://img.shields.io/github/downloads/samucamg/Vero-Hub/total?style=for-the-badge&label=Downloads&color=0ea5e9" alt="Downloads"/></a>
 </p>
 
 ---
@@ -125,7 +122,11 @@ O **[OmniRoute](https://github.com/diegosouzapw/OmniRoute)** é um gateway de IA
   <img src="docs/assets/instalar-3-passos.png" alt="Três passos: baixe o zip, dê dois cliques em Instalar.bat, use o atalho e adicione sua conta" width="90%"/>
 </p>
 
-1. **Baixe** o arquivo `Vero-Hub_..._windows_amd64.zip` na página de **[Releases](https://github.com/samucamg/Vero-Hub/releases/latest)**.
+A primeira versão pública ainda não foi lançada. **[Entre na lista de espera](https://tutoria.br5.com.br/vero-hub/lista?origem=github)** para receber o convite assim que ela sair.
+
+Passo a passo, quando a versão estiver disponível:
+
+1. **Baixe** o arquivo `Vero-Hub_..._windows_amd64.zip`.
 2. **Extraia** o zip e dê **dois cliques em `Instalar.bat`**. Ele instala na sua pasta de usuário (sem pedir administrador) e cria o atalho **"Vero Hub"** na **Área de Trabalho** e no **Menu Iniciar**.
 3. O painel abre sozinho. Clique em **Add Account** e entre com suas contas Google (grátis e pagas). Pronto.
 
