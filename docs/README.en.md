@@ -1,233 +1,106 @@
-<p align="center"><sub>First public release in preparation · <a href="https://tutoria.br5.com.br/vero-hub/lista?origem=github">join the waiting list</a></sub></p>
+<div align="center">
+
+# 🧲 Vero Hub — Unified Google Free & PRO Quotas + OpenAI Models in Antigravity
 
 <p align="center">
-  <img src="assets/hero.png" alt="Vero Hub: many Free and PRO accounts feeding one hub that delivers continuous quota to the editor" width="100%"/>
+  <img src="../assets/brand/banner-hero.webp" alt="Vero Hub Banner" width="100%">
 </p>
 
-<p align="center">
-  <img src="assets/logo.png" alt="Vero Hub logo" width="96"/>
-</p>
+[![Freeware](https://img.shields.io/badge/License-Freeware_365_Days-00E5FF?style=for-the-badge&logo=shield&logoColor=00E5FF)](https://tutoria.br5.com.br/vero-hub/ativar)
+[![Pool Free & PRO](https://img.shields.io/badge/Quotas-Free_%26_PRO_Pool-8B5CF6?style=for-the-badge&logo=google&logoColor=8B5CF6)](https://samucamg.github.io/Vero-Hub/)
+[![Failover 85%](https://img.shields.io/badge/Failover-85%25_%26_HTTP_429-10B981?style=for-the-badge&logo=fastapi&logoColor=10B981)](https://samucamg.github.io/Vero-Hub/)
+[![OpenAI Bridge](https://img.shields.io/badge/Bridge-OpenAI_%26_OmniRoute-F59E0B?style=for-the-badge&logo=openai&logoColor=F59E0B)](https://github.com/diegosouzapw/OmniRoute)
+[![Windows DPAPI](https://img.shields.io/badge/Security-Local_DPAPI-E11D48?style=for-the-badge&logo=windows&logoColor=E11D48)](../.github/SECURITY.md)
 
-<h1 align="center">Vero Hub</h1>
+[🇧🇷 Português (Brasil)](../README.md) · [🇺🇸 English](#-why-this-changes-everything)
 
-<p align="center"><b>For Google Antigravity: every quota of every Google account you own, Free and PRO, pooled in one place.<br/>Plus any OpenAI-compatible model inside the same Antigravity chat.</b></p>
+[🚀 **Try Live Interactive Simulator**](https://samucamg.github.io/Vero-Hub/) &nbsp;·&nbsp; [🛒 **Professional Setup & Support**](https://tutoria.br5.com.br/produtos/vero-antigravity-hub) &nbsp;·&nbsp; [🔑 **Waitlist & Activation**](https://tutoria.br5.com.br/vero-hub/lista?origem=github)
 
-<p align="center">
-  <a href="../README.md">🇧🇷 Português (Brasil)</a> · 🇺🇸 English
-</p>
+</div>
 
 ---
 
-## 🎯 Why it is a game changer
+## 🎯 Why this changes everything
 
-You know the moment: the agent is halfway through a task and you get
+You know that moment when the agent is mid-task and you hit:
 
 ```text
 HTTP 429 RESOURCE_EXHAUSTED
 ```
 
-You switch accounts by hand, reopen, lose context. With **Vero Hub** that stops happening:
+With **Vero Hub**, manual account switching and lost context are over:
 
-- 🔁 **It switches accounts by itself, before running out.** When an account reaches **85% usage** in a quota group (Gemini, or Claude and GPT), the next calls go to an account with headroom. If a 429 still comes, the call is retried on another account without you noticing.
-- 💰 **No quota is left unused.** It reads the real quota of every account, over the **5-hour** and **weekly** windows, and spends first the quota that resets sooner (which would otherwise be lost).
-- 👑 **Detects PRO accounts automatically.** Paid accounts get a **PRO** badge in the dashboard and receive the models only they have (Claude 5.5, Gemini 4 Neon, Argon). Models that Free accounts also serve go to Free accounts first, saving paid quota for what matters.
-- 🧠 **External models in the same chat.** Any OpenAI-compatible API (OmniRoute, aggregators, OpenRouter, Ollama, LM Studio...) shows up in Antigravity's model picker with an **API** tag. Use them as **subagents or executors inside the same conversation**, alongside Gemini and Claude.
+- 🔁 **Automatic account switching at 85%:** When an account reaches **85% usage** in a quota group (Gemini or Claude & GPT), upcoming requests route to another account with headroom. If an `HTTP 429` still happens, the call is retried on another account seamlessly.
+- 💰 **Unified quotas (5h and weekly):** Reads real quotas across **5-hour** and **weekly** windows, prioritizing the account that resets soonest.
+- 👑 **Automatic PRO detection:** Paid accounts receive the **PRO** badge and handle exclusive models (Claude 5.5, Gemini 4 Neon, Argon, Carbon). Models available on free accounts are routed to Free accounts first (*"Prefer Free Accounts"*).
+- 🧠 **External models in the same chat:** Any OpenAI-compatible API (OmniRoute, OpenRouter, Groq, DeepSeek, Ollama, LM Studio) appears in the Antigravity model selector with an **API** badge and can run as **subagents or executors** (`vero-rapido`, `vero-equilibrado`, `vero-profundo`, `vero-fallback`).
 
-<p align="center">
-  <img src="assets/cotas.png" alt="Illustration: Free and PRO accounts pool quota into the Hub, which switches accounts at 85% usage" width="90%"/>
-</p>
-
-### Hub vs. an IDE extension
-
-| | Typical IDE extension | **Vero Hub** |
-|:---|:---:|:---:|
-| Uses the quota of **all** accounts, free and paid | ❌ one at a time | ✅ all of them, pooled |
-| Switches **before** exhaustion (85%) | ❌ | ✅ |
-| Separate quota groups (Gemini × Claude and GPT) | ❌ | ✅ one running out never blocks the other |
-| Detects **PRO** accounts and routes the right models | ❌ | ✅ |
-| External OpenAI-compatible models **in the same chat**, as subagents | ❌ | ✅ |
-| Works with Antigravity 2.0 (app and CLI) **and** Antigravity IDE | varies | ✅ |
-| Accounts, tokens and keys stay on your machine | varies | ✅ no server in between |
-
----
-
-## 🖼️ See it running
-
-> Real screenshots of the dashboard at `http://127.0.0.1:1831`. E-mail addresses were replaced with fictitious ones.
-
-**Every account and its live quota** (5h and weekly, per group; exhausted accounts show the time until reset):
-
-<p align="center"><img src="assets/screenshots/dashboard-contas.png" alt="Dashboard with the account pool and the Claude and GPT and Gemini quotas of each account" width="100%"/></p>
-
-**PRO accounts detected automatically** (green **PRO** badge: they have Neon, Argon and Carbon in the Gemini group):
-
-<p align="center"><img src="assets/screenshots/dashboard-pro.png" alt="Account cards with the PRO badge next to the e-mail" width="100%"/></p>
-
-**Routing rules as switches, no file editing:**
-
-<p align="center"><img src="assets/screenshots/dashboard-roteamento.png" alt="Fallback and routing options: primary and secondary model, Sonar, prefer Free accounts" width="100%"/></p>
-
-**Token usage and live events** (every account switch shows up here):
-
-<p align="center"><img src="assets/screenshots/dashboard-metricas.png" alt="14-day token usage chart and live event stream" width="100%"/></p>
-
----
-
-## 🧠 External (OpenAI-compatible) models inside Antigravity
-
-Antigravity keeps running in normal Google mode. The Hub **adds** to the picker the models of any OpenAI-compatible endpoint. When you pick one, the Hub translates the conversation (tool calls included) to `/v1/chat/completions` and streams the answer back in the format Antigravity expects.
-
-So, **in the same chat**:
-- the main agent runs on Gemini or Claude (your Google accounts' quota);
-- subagents or executors run on an external model (DeepSeek, Kimi, GLM, Qwen, local models...).
+> ✨ **Want to test the quota pool, 85%/429 failover, layer router, and 3-step installer?** Try the [Live Interactive Simulator on GitHub Pages](https://samucamg.github.io/Vero-Hub/).
 
 <p align="center">
-  <img src="assets/subagentes.png" alt="Illustration: the main agent delegates tasks to a subagent and an executor running external models in the same chat" width="90%"/>
+  <img src="../assets/brand/quota-pool.webp" alt="Unified Free and PRO Quota Pool" width="100%">
 </p>
-
-### Set it up from the dashboard (no files)
-
-In the **"Provedor OpenAI-compatível"** card (OpenAI-compatible provider):
-1. Click **+ Novo provedor** (new provider) or **+ OmniRoute** (see below).
-2. Fill in the **Endpoint (base URL)** and the **API key**.
-3. Click **Testar conexão** (test connection): it shows how many models the endpoint offers, or the error (a wrong key shows `http 401`).
-4. Click **Salvar** (save).
-5. Under **Modelos no seletor** (models in the picker), click **Buscar modelos** (fetch models) and **tick only the ones you want** in Antigravity. **No model gets in until you tick it**: new ones arrive unticked. You can filter, tick or untick all. Click **Salvar seleção de modelos** (save selection).
-6. Restart the Hub ("Encerrar Tudo", then open the shortcut again).
-
-<p align="center"><img src="assets/screenshots/dashboard-modelos.png" alt="Provider model list with checkboxes: only ticked models enter the picker" width="100%"/></p>
-
-The key is stored **encrypted** on this computer (DPAPI on Windows) and is never shown back.
-
-<p align="center"><img src="assets/screenshots/dashboard-provedor-externo.png" alt="OpenAI-compatible provider card with endpoint, key, enabled switch, and Test connection and Save buttons" width="100%"/></p>
-
-### <img src="assets/omniroute-logo.png" alt="" width="28" align="center"/> Using it with OmniRoute
-
-**[OmniRoute](https://github.com/diegosouzapw/OmniRoute)** is a free, open-source (MIT) AI gateway that puts hundreds of providers, many with free tiers, behind a single `/v1` endpoint. They complement each other: OmniRoute gathers external providers, and the Hub brings them all into Antigravity, next to your Google accounts.
-
-1. Install and start OmniRoute (it runs on `http://localhost:20128`) and create an **API key** in its dashboard.
-2. In the Hub dashboard, click **+ OmniRoute**: name and endpoint (`http://localhost:20128/v1`) are filled in for you.
-3. Paste the OmniRoute API key, click **Testar conexão**, then **Salvar**. Then **Buscar modelos** and tick the ones you want (OmniRoute offers hundreds).
-4. Restart the Hub. OmniRoute's models show up in the picker with the **API** tag.
-
-<p align="center"><img src="assets/screenshots/dashboard-omniroute.png" alt="+ OmniRoute button filling in OmniRoute's local name and endpoint" width="100%"/></p>
-
-> Works the same with any other OpenAI-compatible endpoint: OpenRouter, Groq, DeepSeek, your own aggregator, Ollama (`http://localhost:11434/v1`) or LM Studio.
+<p align="center">
+  <img src="../assets/sims/quota-pool.svg" alt="Unified Quota Pool Simulation" width="100%">
+</p>
 
 ---
 
-## 📦 Windows install (3 steps, no coding)
+## ⚡ Automatic Failover & Subagent Layers
 
 <p align="center">
-  <img src="assets/instalar-3-passos.png" alt="Three steps: download the zip, double-click Instalar.bat, use the shortcut and add your account" width="90%"/>
+  <img src="../assets/sims/failover-flow.svg" alt="85% and HTTP 429 Automatic Failover Flow" width="100%">
 </p>
 
-The first public release is not out yet. **[Join the waiting list](https://tutoria.br5.com.br/vero-hub/lista?origem=github)** to get your invite as soon as it ships.
+<p align="center">
+  <img src="../assets/brand/antigravity-bridge.webp" alt="Antigravity Bridge for External Models and Subagents" width="100%">
+</p>
+<p align="center">
+  <img src="../assets/sims/subagent-layers.svg" alt="Subagent Layers Routing" width="100%">
+</p>
 
-Step by step, once the release is available:
-
-1. **Download** `Vero-Hub_..._windows_amd64.zip`.
-2. **Extract** it and **double-click `Instalar.bat`**. It installs into your user folder (no administrator needed) and creates the **"Vero Hub"** shortcut on the **Desktop** and in the **Start Menu**.
-3. The dashboard opens by itself. Click **Add Account** and sign in with your Google accounts (free and paid). Done.
-
-Day to day, just open the **Vero Hub** shortcut: it starts the Hub, opens the dashboard and opens Antigravity already connected.
-
-> **Already signed in to Antigravity?** The Hub imports the active account automatically on first run.
->
-> **Updating:** download the new zip and run `Instalar.bat` again. Accounts, settings and providers are kept.
->
-> **"Windows protected your PC"?** That is the standard warning for apps without a paid signature. Click **More info → Run anyway**.
-
-**Requirement:** **Google Antigravity 2.0** (app/CLI) or **Antigravity IDE** installed. For Cloudflare tunnels (optional): `winget install --id Cloudflare.cloudflared`.
+- **`vero-rapido`:** Multi-file reading, text search, logs, and triage.
+- **`vero-equilibrado`:** Tests, lint, builds, automation, and targeted fixes.
+- **`vero-profundo`:** Architecture, critical audits, security, and complex bugs.
+- **`vero-fallback`:** Automatically triggered after errors, timeouts, or `HTTP 429`.
 
 ---
 
-## 🛠️ How it works
+## 📦 Windows Installation (3 steps, no admin)
 
-```text
-  Google Antigravity 2.0 (app/CLI) or Antigravity IDE
-          │  (local proxy on port 1831 + language_server shim)
-          ▼
-  🧲 Vero Hub
-          │
-          ├─ external model (API tag)     → 🌐 translated to /v1/chat/completions (OmniRoute, aggregator, local...)
-          │
-          │  Google model: checks the quota group (Gemini | Claude and GPT) and account type (PRO | Free)
-          ├─ group ≥ 80% on the account   → 🔔 dashboard warning
-          ├─ group ≥ 85% on the account   → 🔁 next calls go to another account
-          ├─ group exhausted on account   → 🚫 blocks only that group until the real reset
-          ├─ unexpected HTTP 429          → 🔄 retries the same call on another account, same model
-          └─ Sonar out of capacity (503)  → 🛡️ falls back to the requested model
-          ▼
-  ☁️ Google Cloud Code
-```
+<p align="center">
+  <img src="../assets/sims/install-flow.svg" alt="3-Step Windows Installation with DPAPI" width="100%">
+</p>
+
+1. **Download** `Vero-Hub_..._windows_amd64.zip` (join the [waitlist](https://tutoria.br5.com.br/vero-hub/lista?origem=github)).
+2. **Extract** the zip and **double-click `Instalar.bat`**. It installs in your user folder (no admin required) and creates the **"Vero Hub"** shortcut on Desktop and Start Menu.
+3. The dashboard opens at `http://127.0.0.1:1831`. Click **Add Account** and sign in with your Google accounts (Free & PRO).
+
+### 🔑 Free 365-Day License & Local Security
+- **14-day trial:** Full features unlocked during the trial.
+- **After trial:** Activate a **free 365-day license** (free renewal) at [tutoria.br5.com.br/vero-hub/ativar](https://tutoria.br5.com.br/vero-hub/ativar).
+- **Basic mode (no license):** 1 active account + 1 external model.
+- **Privacy:** OAuth2 + PKCE Google login, API keys encrypted locally via Windows **DPAPI**, and **zero telemetry**.
 
 ---
 
-## 🔑 Free license
+## 🖼️ Real Dashboard Screenshots
 
-- **14-day trial:** the Hub works with everything unlocked during the trial period.
-- **After the trial:** you activate a **free 365-day license**, with free renewal.
-- **How to activate:** go to [tutoria.br5.com.br/vero-hub/ativar](https://tutoria.br5.com.br/vero-hub/ativar), or click **Ativar licença grátis** (activate free license) in the Hub dashboard.
+| Accounts & Quotas (5h & Weekly) | Automatic PRO Badge |
+| :---: | :---: |
+| ![Accounts](assets/screenshots/dashboard-contas.png) | ![PRO](assets/screenshots/dashboard-pro.png) |
 
-### Basic mode (without a license)
+| Routing Rules | Live Metrics & Events |
+| :---: | :---: |
+| ![Routing](assets/screenshots/dashboard-roteamento.png) | ![Metrics](assets/screenshots/dashboard-metricas.png) |
 
-Without a license, the Hub keeps working in **basic mode**:
-- only the active account (no automatic switching between accounts);
-- 1 external model.
-
----
-
-## 🔒 Security and privacy
-
-- **All local:** accounts and tokens stay only on your computer.
-- **Secure Google sign-in:** OAuth2 with PKCE (RFC 7636 / RFC 8252).
-- **API keys encrypted** (DPAPI on Windows) and never displayed by the dashboard.
-- **No telemetry:** the Hub does not send usage data to anyone.
-- **Where model calls go:** model calls go to Google (your Google accounts) and, when you use an external model with the **API** tag, to the endpoint **you** configured.
-- **License:** when you activate, the portal opens in your browser, you sign in with your portal account, and the license comes back to the Hub on your computer. The Hub checks the license offline (signature), with no server query after that.
-
-To report a vulnerability, see [SECURITY.md](../.github/SECURITY.md).
+| Model Selection | OpenAI-Compatible Provider | + OmniRoute in 1 Click |
+| :---: | :---: | :---: |
+| ![Models](assets/screenshots/dashboard-modelos.png) | ![Provider](assets/screenshots/dashboard-provedor-externo.png) | ![OmniRoute](assets/screenshots/dashboard-omniroute.png) |
 
 ---
 
-## 🧑‍💼 Professional installation (optional)
+## 📄 License & Credits
 
-Prefer the team to install and set everything up for you? There is an **optional professional installation for R$ 100.00** at **[tutoria.br5.com.br/produtos/vero-antigravity-hub](https://tutoria.br5.com.br/produtos/vero-antigravity-hub)**.
-
-Vero Hub stays **100% free**. Professional installation is only a help service.
-
----
-
-## ⚡ Together with VeroRoute Edge
-
-The Hub also works with **[VeroRoute Edge](https://github.com/samucamg/veroroute-edge)**, our serverless AI gateway on Cloudflare Workers (OpenAI and Anthropic compatible). The **Túneis & Acesso Remoto** (Tunnels & Remote Access) card exposes the Hub through a 1-click Quick Tunnel or Zero Trust with your own domain.
-
-[![How to install and configure VeroRoute Edge](https://i.ytimg.com/vi/Qv4iJX8XCD8/maxresdefault.jpg)](https://www.youtube.com/watch?v=Qv4iJX8XCD8)
-
----
-
-## ⭐ Links
-
-- 🌐 Portal: [tutoria.br5.com.br](https://tutoria.br5.com.br/)
-- 📺 YouTube: [@SamucaTutoriais](https://www.youtube.com/@SamucaTutoriais)
-
-If the Hub saved you time (or quota), leave a ⭐!
-
----
-
-## 🌱 Credits and origin
-
-Vero Hub started from the MIT-licensed project [antigravity-account-switcher](https://github.com/Muriel-Gasparini/antigravity-account-switcher) by Muriel Gasparini. Thank you, Muriel. It has evolved a lot since then (real quota groups, PRO × Free, external models, Windows supervisor).
-
-Third-party software notices are in [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md).
-
----
-
-## 📄 License
-
-Free to use (freeware), closed source. See [LICENSE](../LICENSE). Copyright (c) 2026 **Samuel de Sousa Santos**.
-
-OmniRoute is an independent project by its authors, referenced here only as an integration example; its logo belongs to its owners.
-
-Vero Hub is an independent project, not affiliated with Google, Anthropic or OpenAI. You are responsible for complying with the terms of use of the accounts and providers you connect.
+Freeware, closed source. See [LICENSE](../LICENSE) and [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md). Copyright (c) 2026 **Samuel de Sousa Santos**.
+Originally based on the MIT project [antigravity-account-switcher](https://github.com/Muriel-Gasparini/antigravity-account-switcher) by Muriel Gasparini.

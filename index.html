@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-vero-theme="orbita">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>Vero Hub — Pool Unificado de Cotas Google &amp; Roteamento OmniRoute | Simulador Interativo</title>
+  <meta name="description" content="Todas as cotas das suas contas Google Free e PRO somadas num só hub, com failover automático aos 85% ou HTTP 429 sem perder contexto, roteamento de subagentes e modelos OpenAI-compatíveis via OmniRoute.">
+  <link rel="icon" href="docs/assets/logo.png">
+  <style>
+    :root,
+    html[data-vero-theme="orbita"] {
+      --bg: #060912;
+      --surface: rgba(12, 18, 30, 0.78);
+      --surface-strong: rgba(10, 15, 26, 0.94);
+      --card: rgba(15, 23, 42, 0.65);
+      --line: rgba(148, 163, 184, 0.16);
+      --line-glow: rgba(0, 229, 255, 0.34);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #00e5ff;
+      --accent-2: #8b5cf6;
+      --ok: #10b981;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --glow-1: rgba(0, 229, 255, 0.14);
+      --glow-2: rgba(139, 92, 246, 0.14);
+    }
+    html[data-vero-theme="esmeralda"] {
+      --bg: #070b0e;
+      --surface: rgba(10, 20, 18, 0.8);
+      --surface-strong: rgba(8, 16, 14, 0.95);
+      --card: rgba(12, 26, 22, 0.68);
+      --line-glow: rgba(16, 185, 129, 0.36);
+      --accent: #10b981;
+      --accent-2: #34d399;
+      --glow-1: rgba(16, 185, 129, 0.15);
+      --glow-2: rgba(52, 211, 153, 0.11);
+    }
+    html[data-vero-theme="carmesim"] {
+      --bg: #060506;
+      --surface: rgba(20, 11, 16, 0.8);
+      --surface-strong: rgba(15, 8, 12, 0.95);
+      --card: rgba(24, 13, 18, 0.68);
+      --line-glow: rgba(225, 29, 72, 0.38);
+      --accent: #e11d48;
+      --accent-2: #f59e0b;
+      --glow-1: rgba(225, 29, 72, 0.16);
+      --glow-2: rgba(245, 158, 11, 0.11);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 15% 10%, var(--glow-1), transparent 44%),
+        radial-gradient(circle at 85% 20%, var(--glow-2), transparent 46%),
+        radial-gradient(circle at 50% 85%, var(--glow-1), transparent 50%);
+      z-index: -1;
+    }
+    a { color: inherit; text-decoration: none; }
+    code, .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace; }
+
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 22px; }
+
+    /* Top Strip */
+    .top-strip {
+      border-bottom: 1px solid var(--line);
+      background: rgba(6, 9, 18, 0.85);
+      font-size: 0.78rem;
+      color: var(--muted);
+      padding: 7px 16px;
+      text-align: center;
+    }
+    .top-strip strong { color: var(--accent); font-weight: 600; }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 12px;
+      z-index: 60;
+      max-width: 1180px;
+      margin: 14px auto 0;
+      padding: 10px 18px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.12rem; letter-spacing: -0.02em; }
+    .brand-icon {
+      width: 32px; height: 32px; border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid; place-items: center; color: #060912; font-weight: 900; font-size: 0.95rem;
+      box-shadow: 0 0 18px var(--glow-1);
+    }
+    .brand-pill {
+      font-size: 0.7rem; padding: 2px 8px; border-radius: 999px;
+      border: 1px solid var(--line-glow); color: var(--accent); background: rgba(0, 229, 255, 0.08);
+    }
+    .nav-links { display: flex; align-items: center; gap: 18px; font-size: 0.88rem; color: var(--muted); }
+    .nav-links a:hover { color: var(--text); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+
+    .theme-orbs {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 5px 9px; border-radius: 999px;
+      background: rgba(6, 9, 18, 0.72); border: 1px solid var(--line);
+    }
+    .orb {
+      width: 15px; height: 15px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; padding: 0;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+    .orb[data-theme="orbita"] { background: linear-gradient(135deg, #00e5ff, #8b5cf6); }
+    .orb[data-theme="esmeralda"] { background: linear-gradient(135deg, #10b981, #34d399); }
+    .orb[data-theme="carmesim"] { background: linear-gradient(135deg, #e11d48, #f59e0b); }
+    .orb.active { border-color: #fff; transform: scale(1.15); box-shadow: 0 0 12px var(--accent); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 10px 18px; border-radius: 10px; font-weight: 700; font-size: 0.9rem;
+      border: 1px solid var(--line); background: rgba(15, 23, 42, 0.75); color: var(--text);
+      cursor: pointer; transition: transform 0.15s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn:hover { transform: translateY(-1px); border-color: var(--line-glow); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #060912; border: none;
+      box-shadow: 0 8px 26px var(--glow-1);
+    }
+    .btn-primary:hover { box-shadow: 0 12px 32px var(--glow-1); }
+    .btn-warn {
+      background: rgba(245, 158, 11, 0.16);
+      border-color: rgba(245, 158, 11, 0.45);
+      color: #fbbf24;
+    }
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.16);
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+    }
+    .btn-sm { padding: 7px 13px; font-size: 0.82rem; border-radius: 8px; }
+
+    /* Hero */
+    .hero { padding: 64px 0 42px; text-align: center; }
+    .pill-badge {
+      display: inline-flex; align-items: center; gap: 9px;
+      padding: 6px 14px; border-radius: 999px;
+      background: rgba(15, 23, 42, 0.8); border: 1px solid var(--line-glow);
+      font-size: 0.78rem; color: var(--text); margin-bottom: 20px;
+    }
+    .dot-live {
+      width: 8px; height: 8px; border-radius: 50%; background: var(--ok);
+      box-shadow: 0 0 10px var(--ok); animation: pulse 2s infinite;
+    }
+    @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.55; transform: scale(1.25); } }
+    h1 {
+      font-size: clamp(2.1rem, 4.8vw, 3.6rem); line-height: 1.1; letter-spacing: -0.03em;
+      margin: 0 auto 18px; max-width: 920px; font-weight: 900;
+    }
+    .grad {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero-sub {
+      max-width: 760px; margin: 0 auto 28px; color: var(--muted); font-size: 1.08rem;
+    }
+    .hero-ctas { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; margin-bottom: 36px; }
+
+    .hero-media {
+      position: relative; border-radius: 18px; overflow: hidden;
+      border: 1px solid var(--line-glow);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.7), 0 0 50px var(--glow-1);
+      cursor: zoom-in;
+    }
+    .hero-media img { display: block; width: 100%; height: auto; }
+    .hero-media-cap {
+      position: absolute; bottom: 14px; left: 14px; right: 14px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+      padding: 10px 14px; border-radius: 12px;
+      background: rgba(6, 9, 18, 0.82); backdrop-filter: blur(12px); border: 1px solid var(--line);
+      font-size: 0.8rem;
+    }
+
+    /* Sections */
+    section { padding: 56px 0; }
+    .sec-head { text-align: center; margin-bottom: 32px; }
+    .sec-eyebrow {
+      font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 8px; display: block;
+    }
+    .sec-head h2 { font-size: clamp(1.6rem, 3.2vw, 2.35rem); margin: 0 0 10px; letter-spacing: -0.02em; }
+    .sec-head p { color: var(--muted); max-width: 680px; margin: 0 auto; }
+
+    /* Interactive Simulator Box */
+    .sim-shell {
+      background: var(--surface); border: 1px solid var(--line-glow); border-radius: 20px;
+      overflow: hidden; box-shadow: 0 24px 70px rgba(0, 0, 0, 0.6), 0 0 40px var(--glow-1);
+      backdrop-filter: blur(18px);
+    }
+    .sim-header {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      padding: 14px 20px; background: rgba(6, 9, 18, 0.82); border-bottom: 1px solid var(--line);
+    }
+    .mac-dots { display: flex; gap: 7px; align-items: center; }
+    .mac-dots span { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+    .sim-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .sim-tab {
+      padding: 8px 14px; border-radius: 10px; border: 1px solid var(--line);
+      background: rgba(15, 23, 42, 0.55); color: var(--muted); font-size: 0.84rem; font-weight: 700;
+      cursor: pointer; transition: all 0.18s ease;
+    }
+    .sim-tab:hover { color: var(--text); border-color: var(--line-glow); }
+    .sim-tab.active {
+      background: linear-gradient(135deg, rgba(0, 229, 255, 0.18), rgba(139, 92, 246, 0.18));
+      border-color: var(--accent); color: var(--text);
+    }
+    .sim-body { padding: 26px; }
+    .sim-pane { display: none; }
+    .sim-pane.active { display: block; animation: fadeIn 0.22s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .sim-grid-2 { display: grid; grid-template-columns: 1.05fr 1.25fr; gap: 22px; align-items: start; }
+
+    /* Pool Simulator */
+    .pool-controls { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; align-items: center; }
+    .pool-accounts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 16px; }
+    .acc-card {
+      background: rgba(6, 9, 18, 0.72); border: 1px solid var(--line); border-radius: 12px; padding: 14px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .acc-card.active-route { border-color: var(--ok); box-shadow: 0 0 18px rgba(16, 185, 129, 0.2); }
+    .acc-card.blocked { border-color: rgba(239, 68, 68, 0.55); background: rgba(127, 29, 29, 0.14); }
+    .acc-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .acc-email { font-weight: 700; font-size: 0.88rem; }
+    .tier-badge {
+      font-size: 0.7rem; font-weight: 800; padding: 2px 8px; border-radius: 6px;
+      font-family: "JetBrains Mono", monospace;
+    }
+    .tier-free { background: rgba(52, 211, 153, 0.15); color: #34d399; border: 1px solid rgba(52, 211, 153, 0.35); }
+    .tier-pro { background: rgba(139, 92, 246, 0.18); color: #c4b5fd; border: 1px solid rgba(139, 92, 246, 0.45); }
+    .meter-row { margin-top: 6px; }
+    .meter-label { display: flex; justify-content: space-between; font-size: 0.76rem; color: var(--muted); }
+    .prog-track { height: 7px; background: rgba(148, 163, 184, 0.16); border-radius: 999px; overflow: hidden; margin: 6px 0; }
+    .prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width 0.3s ease, background 0.3s ease; }
+    .prog-fill.warn { background: linear-gradient(90deg, #f59e0b, #ef4444); }
+    .prog-fill.ok { background: linear-gradient(90deg, #10b981, #34d399); }
+
+    .live-log {
+      background: #04070e; border: 1px solid var(--line); border-radius: 12px; padding: 14px;
+      font-family: "JetBrains Mono", monospace; font-size: 0.78rem; max-height: 170px; overflow-y: auto;
+      display: flex; flex-direction: column; gap: 5px;
+    }
+    .log-ok { color: #34d399; }
+    .log-warn { color: #fbbf24; }
+    .log-err { color: #f87171; }
+    .log-info { color: var(--accent); }
+
+    /* Layers & OmniRoute Simulator */
+    .layer-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 16px; }
+    .layer-btn, .prov-btn {
+      text-align: left; padding: 12px; border-radius: 12px; border: 1px solid var(--line);
+      background: rgba(6, 9, 18, 0.72); color: var(--text); cursor: pointer; transition: all 0.16s ease;
+    }
+    .layer-btn:hover, .prov-btn:hover { border-color: var(--line-glow); }
+    .layer-btn.active, .prov-btn.active {
+      border-color: var(--accent); background: rgba(0, 229, 255, 0.1);
+      box-shadow: 0 0 18px var(--glow-1);
+    }
+    .prov-grid { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+    .prov-btn { padding: 8px 14px; font-size: 0.84rem; font-weight: 700; }
+    .route-stage {
+      background: rgba(6, 9, 18, 0.78); border: 1px solid var(--line); border-radius: 14px; padding: 18px;
+    }
+    .tele-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 14px; }
+    .tele-card { background: rgba(15, 23, 42, 0.65); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+    .tele-card small { display: block; color: var(--muted); font-size: 0.72rem; }
+    .tele-card strong { font-size: 0.94rem; color: var(--accent); }
+
+    /* Install Simulator */
+    .step-list { display: flex; flex-direction: column; gap: 8px; }
+    .step-btn {
+      display: flex; align-items: center; gap: 12px; text-align: left; width: 100%;
+      padding: 11px 14px; border-radius: 11px; border: 1px solid var(--line);
+      background: rgba(6, 9, 18, 0.6); color: var(--text); cursor: pointer; transition: all 0.16s ease;
+    }
+    .step-btn:hover, .step-btn.active { border-color: var(--accent); background: rgba(0, 229, 255, 0.08); }
+    .step-num {
+      width: 26px; height: 26px; border-radius: 8px; flex: none;
+      display: grid; place-items: center; font-weight: 800; font-size: 0.78rem;
+      background: rgba(148, 163, 184, 0.15); color: var(--accent);
+    }
+    .step-btn.done .step-num { background: var(--ok); color: #060912; }
+    .terminal-box {
+      background: #04070e; border: 1px solid var(--line); border-radius: 14px; padding: 16px;
+      font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 0.82rem; min-height: 240px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .term-lines { display: flex; flex-direction: column; gap: 6px; color: #cbd5e1; }
+    .term-ok { color: #34d399; }
+    .term-cmd { color: var(--accent); font-weight: 700; }
+
+    /* Galleries & Cards */
+    .cards-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 22px; }
+    .cards-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+    .cards-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; }
+    .glass-card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .glass-card:hover { transform: translateY(-2px); border-color: var(--line-glow); box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45); }
+    .shot-card { cursor: zoom-in; }
+    .shot-card img { width: 100%; display: block; border-bottom: 1px solid var(--line); }
+    .shot-cap { padding: 12px 14px; font-size: 0.88rem; }
+    .shot-cap small { display: block; color: var(--muted); margin-top: 2px; }
+
+    /* Comparison & Offer */
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 16px; background: var(--card); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    th, td { padding: 14px 16px; text-align: left; border-bottom: 1px solid var(--line); }
+    th { background: rgba(6, 9, 18, 0.7); color: var(--accent); font-size: 0.84rem; text-transform: uppercase; letter-spacing: 0.06em; }
+    tr:last-child td { border-bottom: none; }
+
+    .offer-box {
+      display: grid; grid-template-columns: 1.35fr 1fr; gap: 24px; align-items: center;
+      padding: 30px; border-radius: 20px; background: var(--surface); border: 1px solid var(--line-glow);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5), 0 0 40px var(--glow-1);
+    }
+
+    /* Lightbox */
+    #lightbox {
+      position: fixed; inset: 0; background: rgba(3, 6, 14, 0.92); backdrop-filter: blur(8px);
+      display: none; flex-direction: column; align-items: center; justify-content: center;
+      padding: 24px; z-index: 200;
+    }
+    #lightbox.open { display: flex; }
+    #lightbox img { max-width: min(94vw, 1140px); max-height: 82vh; border-radius: 12px; border: 1px solid var(--line-glow); }
+    #lightbox-caption { margin-top: 12px; color: var(--muted); font-size: 0.92rem; text-align: center; }
+    #lightbox-close {
+      position: fixed; top: 18px; right: 22px; width: 40px; height: 40px; border-radius: 50%;
+      border: 1px solid var(--line); background: var(--surface-strong); color: var(--text);
+      font-size: 1.3rem; cursor: pointer;
+    }
+
+    footer {
+      border-top: 1px solid var(--line); padding: 30px 0 44px; color: var(--muted); font-size: 0.84rem;
+      text-align: center;
+    }
+
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .sim-grid-2, .offer-box, .pool-accounts { grid-template-columns: 1fr; }
+      .layer-grid, .tele-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-strip">
+    <strong>Vero Hub</strong> · Pool unificado de contas Google Free &amp; PRO + Modelos OpenAI-compatíveis (OmniRoute) no mesmo chat · <strong>100% local com DPAPI Windows</strong>
+  </div>
+
+  <header class="navbar">
+    <a href="#" class="brand">
+      <span class="brand-icon">VH</span>
+      <span>Vero Hub</span>
+      <span class="brand-pill mono">v1.x Windows</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#simulador">Simulador</a>
+      <a href="#diagramas">Arquitetura SVG</a>
+      <a href="#galeria">Screenshots</a>
+      <a href="#comparativo">Hub vs Extensão</a>
+    </nav>
+    <div class="nav-actions">
+      <div class="theme-orbs" aria-label="Escolher tema visual">
+        <button type="button" class="orb active" data-theme="orbita" title="Tema Órbita (Ciano/Violeta)" aria-label="Tema Órbita"></button>
+        <button type="button" class="orb" data-theme="esmeralda" title="Tema Esmeralda" aria-label="Tema Esmeralda"></button>
+        <button type="button" class="orb" data-theme="carmesim" title="Tema Carmesim" aria-label="Tema Carmesim"></button>
+      </div>
+      <a href="https://github.com/samucamg/Vero-Hub" class="btn btn-sm" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://tutoria.br5.com.br/produtos/vero-antigravity-hub" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Obter Hub →</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="pill-badge mono">
+        <span class="dot-live"></span>
+        <span>Failover aos 85% / HTTP 429 · Grupos Gemini &amp; Claude/GPT · Criptografia DPAPI</span>
+      </div>
+      <h1>Todas as suas cotas Google, <span class="grad">Free e PRO, somadas</span> num só Hub.</h1>
+      <p class="hero-sub">
+        Chega de perder contexto no meio da tarefa com <code>HTTP 429 RESOURCE_EXHAUSTED</code>. O Vero Hub une suas contas Google, troca antes de esgotar e injeta modelos externos via OmniRoute, OpenRouter ou Ollama no mesmo chat do Antigravity.
+      </p>
+      <div class="hero-ctas">
+        <a href="#simulador" class="btn btn-primary">Testar Simulador Interativo ↓</a>
+        <a href="https://tutoria.br5.com.br/produtos/vero-antigravity-hub" class="btn" target="_blank" rel="noopener">Instalação &amp; Suporte Oficial →</a>
+        <a href="https://tutoria.br5.com.br/vero-hub/lista?origem=github" class="btn" target="_blank" rel="noopener">Entrar na Lista / Ativar Licença</a>
+      </div>
+
+      <div class="hero-media" onclick="openLightbox('assets/brand/banner-hero.webp', 'Vero Hub — Pool unificado de contas Free &amp; PRO com failover automático e ponte OmniRoute')">
+        <img src="assets/brand/banner-hero.webp" alt="Vero Hub Banner Hero">
+        <div class="hero-media-cap">
+          <span class="mono" style="color:var(--accent)">● Proxy Local :1831 · Antigravity 2.0 (App/CLI) &amp; IDE</span>
+          <span style="color:var(--muted)">Clique para ampliar · Free + PRO somados · Chaves protegidas por DPAPI</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="simulador">
+      <div class="sec-head">
+        <span class="sec-eyebrow mono">Simulador Interativo ao Vivo</span>
+        <h2>Experimente o Pool, o Roteador e a Instalação em 3 Passos</h2>
+        <p>Clique nos botões para simular consumo de cota, disparo de HTTP 429, roteamento entre camadas de subagentes e instalação sem privilégios de administrador.</p>
+      </div>
+
+      <div class="sim-shell">
+        <div class="sim-header">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div class="mac-dots">
+              <span style="background:#ff5f57"></span>
+              <span style="background:#febc2e"></span>
+              <span style="background:#28c840"></span>
+            </div>
+            <span class="mono" style="font-size:0.8rem;color:var(--muted)">vero-hub-sim — clique para interagir</span>
+          </div>
+          <div class="sim-tabs" role="tablist">
+            <button type="button" class="sim-tab active" data-sim="pool">⚡ Pool de Cotas &amp; Failover</button>
+            <button type="button" class="sim-tab" data-sim="layers">🧠 Camadas &amp; OmniRoute</button>
+            <button type="button" class="sim-tab" data-sim="install">📦 Instalação 3 Passos &amp; DPAPI</button>
+          </div>
+        </div>
+
+        <div class="sim-body">
+          <!-- TAB 1: POOL DE COTAS & FAILOVER -->
+          <div class="sim-pane active" id="pane-pool">
+            <div class="pool-controls">
+              <button type="button" class="btn btn-primary btn-sm" id="btn-add-req">+ Enviar Requisição (Claude / Gemini)</button>
+              <button type="button" class="btn btn-warn btn-sm" id="btn-sim-85">⚠ Simular 85% na Conta Ativa</button>
+              <button type="button" class="btn btn-danger btn-sm" id="btn-sim-429">💥 Disparar HTTP 429</button>
+              <button type="button" class="btn btn-sm" id="btn-reset-pool">↺ Resetar Pool</button>
+              <span class="mono" style="font-size:0.78rem;color:var(--muted);margin-left:auto" id="pool-active-lbl">Rota atual: dev.free01@gmail.com</span>
+            </div>
+
+            <div class="pool-accounts" id="pool-accounts"></div>
+
+            <div class="live-log" id="pool-log"></div>
+          </div>
+
+          <!-- TAB 2: CAMADAS & OMNIROUTE -->
+          <div class="sim-pane" id="pane-layers">
+            <p style="color:var(--muted);font-size:0.9rem;margin-top:0">1. Escolha a <strong>camada de subagente</strong> no Antigravity:</p>
+            <div class="layer-grid" id="layer-grid">
+              <button type="button" class="layer-btn active" data-layer="vero-rapido">
+                <div class="mono" style="color:#34d399;font-weight:800;font-size:0.86rem">vero-rapido</div>
+                <div style="font-size:0.78rem;color:var(--muted);margin-top:3px">Triagem, grep e leitura de logs</div>
+              </button>
+              <button type="button" class="layer-btn" data-layer="vero-equilibrado">
+                <div class="mono" style="color:#00e5ff;font-weight:800;font-size:0.86rem">vero-equilibrado</div>
+                <div style="font-size:0.78rem;color:var(--muted);margin-top:3px">Testes, lint e edições pontuais</div>
+              </button>
+              <button type="button" class="layer-btn" data-layer="vero-profundo">
+                <div class="mono" style="color:#a78bfa;font-weight:800;font-size:0.86rem">vero-profundo</div>
+                <div style="font-size:0.78rem;color:var(--muted);margin-top:3px">Arquitetura, auditoria e bugs difíceis</div>
+              </button>
+              <button type="button" class="layer-btn" data-layer="vero-fallback">
+                <div class="mono" style="color:#fbbf24;font-weight:800;font-size:0.86rem">vero-fallback</div>
+                <div style="font-size:0.78rem;color:var(--muted);margin-top:3px">Contingência automática pós-429</div>
+              </button>
+            </div>
+
+            <p style="color:var(--muted);font-size:0.9rem;margin:14px 0 8px">2. Ou direcione para um <strong>provedor externo OpenAI-compatível</strong> (selo <code class="mono">API</code>):</p>
+            <div class="prov-grid" id="prov-grid">
+              <button type="button" class="prov-btn active" data-prov="Google Pool">Google Pool (Free/PRO)</button>
+              <button type="button" class="prov-btn" data-prov="OmniRoute">OmniRoute (:20128)</button>
+              <button type="button" class="prov-btn" data-prov="OpenRouter">OpenRouter</button>
+              <button type="button" class="prov-btn" data-prov="Groq">Groq</button>
+              <button type="button" class="prov-btn" data-prov="DeepSeek">DeepSeek</button>
+              <button type="button" class="prov-btn" data-prov="Ollama">Ollama (Local)</button>
+            </div>
+
+            <div class="route-stage">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+                <span class="mono" style="font-size:0.82rem;color:var(--accent)" id="rt-badge">CAMADA VERO-RAPIDO · PREFERIR CONTAS FREE</span>
+                <span class="mono" style="font-size:0.8rem;color:#34d399" id="rt-endpoint">http://127.0.0.1:1831/v1</span>
+              </div>
+              <div style="font-size:1.08rem;font-weight:800" id="rt-title">Gemini Flash-Lite (Pool Free)</div>
+              <div style="font-size:0.86rem;color:var(--muted);margin-top:4px" id="rt-desc">Roteado automaticamente para contas Free com maior folga na janela de 5h, preservando contas PRO para tarefas pesadas.</div>
+              <div class="tele-grid">
+                <div class="tele-card"><small>Modelo Escolhido</small><strong id="rt-model">gemini-3.5-flash-lite</strong></div>
+                <div class="tele-card"><small>Latência Média</small><strong id="rt-latency">210 ms</strong></div>
+                <div class="tele-card"><small>Custo Estimado</small><strong id="rt-cost">$0.00 (Cota Free)</strong></div>
+                <div class="tele-card"><small>Proteção da Chave</small><strong id="rt-sec">Windows DPAPI</strong></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 3: INSTALAÇÃO WINDOWS 3 PASSOS & DPAPI -->
+          <div class="sim-pane" id="pane-install">
+            <div class="sim-grid-2">
+              <div>
+                <h3 style="margin-top:0">Instalação Windows sem privilégios de admin</h3>
+                <p style="color:var(--muted);font-size:0.9rem;margin-top:0">Clique em cada passo ou execute a simulação completa:</p>
+                <div class="step-list" id="install-steps">
+                  <button type="button" class="step-btn active" data-step="0">
+                    <span class="step-num">1</span>
+                    <div><strong>Baixar e extrair o pacote ZIP</strong><div style="font-size:0.78rem;color:var(--muted)">Vero-Hub_windows_amd64.zip sem Node ou Python</div></div>
+                  </button>
+                  <button type="button" class="step-btn" data-step="1">
+                    <span class="step-num">2</span>
+                    <div><strong>Dois cliques em Instalar.bat</strong><div style="font-size:0.78rem;color:var(--muted)">Instala na pasta do usuário e cria atalhos na Área de Trabalho</div></div>
+                  </button>
+                  <button type="button" class="step-btn" data-step="2">
+                    <span class="step-num">3</span>
+                    <div><strong>Conectar contas Google &amp; Cofre DPAPI</strong><div style="font-size:0.78rem;color:var(--muted)">Importa conta ativa e cifra tokens/chaves com DPAPI local</div></div>
+                  </button>
+                </div>
+                <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px;">
+                  <button type="button" class="btn btn-primary" id="btn-run-install">▶ Simular os 3 Passos</button>
+                  <span class="mono" style="font-size:0.8rem;color:var(--muted)" id="install-pct">Progresso: 33%</span>
+                </div>
+              </div>
+              <div class="terminal-box">
+                <div class="term-lines" id="term-lines"></div>
+                <div>
+                  <div class="prog-track"><div class="prog-fill" id="install-bar" style="width:33%"></div></div>
+                  <div style="display:flex;justify-content:space-between;font-size:0.74rem;color:var(--muted)">
+                    <span>Windows DPAPI · 100% Local</span>
+                    <span id="install-status">Passo 1 de 3</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="diagramas">
+      <div class="sec-head">
+        <span class="sec-eyebrow mono">Arquitetura Animada em Vetor</span>
+        <h2>4 Fluxos Internos do Vero Hub</h2>
+        <p>Diagramas SVG animados em tempo real. Clique em qualquer card para inspecionar em tela cheia.</p>
+      </div>
+      <div class="cards-2">
+        <article class="glass-card shot-card" onclick="openLightbox('assets/sims/quota-pool.svg', 'Pool Unificado de Cotas Google Free &amp; PRO com medidores ao vivo')">
+          <img src="assets/sims/quota-pool.svg" alt="Pool Unificado de Cotas Free e PRO">
+          <div class="shot-cap">
+            <strong>1. Pool Unificado Free &amp; PRO</strong>
+            <small>Soma cotas de múltiplas contas Google e direciona modelos PRO para contas pagas.</small>
+          </div>
+        </article>
+        <article class="glass-card shot-card" onclick="openLightbox('assets/sims/failover-flow.svg', 'Failover automático aos 85% ou erro HTTP 429 sem perda de contexto')">
+          <img src="assets/sims/failover-flow.svg" alt="Failover automático aos 85% ou HTTP 429">
+          <div class="shot-cap">
+            <strong>2. Failover Preventivo (85%) &amp; Retry 429</strong>
+            <small>Desvia chamadas antes do esgotamento e repete 429 na conta reserva em milissegundos.</small>
+          </div>
+        </article>
+        <article class="glass-card shot-card" onclick="openLightbox('assets/sims/subagent-layers.svg', 'Roteamento inteligente das camadas de subagentes e ponte OmniRoute')">
+          <img src="assets/sims/subagent-layers.svg" alt="Roteamento de Camadas e OmniRoute">
+          <div class="shot-cap">
+            <strong>3. Camadas de Subagentes &amp; OmniRoute</strong>
+            <small>Combina vero-rapido, vero-equilibrado, vero-profundo e APIs OpenAI-compatíveis.</small>
+          </div>
+        </article>
+        <article class="glass-card shot-card" onclick="openLightbox('assets/sims/install-flow.svg', 'Instalação Windows em 3 passos sem admin e proteção DPAPI local')">
+          <img src="assets/sims/install-flow.svg" alt="Instalação Windows em 3 Passos e DPAPI">
+          <div class="shot-cap">
+            <strong>4. Instalação 3 Passos &amp; Cofre DPAPI</strong>
+            <small>Zero privilégios de administrador, importação automática e segredos cifrados no PC.</small>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="galeria">
+      <div class="sec-head">
+        <span class="sec-eyebrow mono">Painel Real &amp; Artes Oficiais</span>
+        <h2>Galeria de Screenshots e Ilustrações</h2>
+        <p>Prints reais do painel local em <code>http://127.0.0.1:1831</code> e artes conceituais. Clique para abrir no Lightbox.</p>
+      </div>
+      <div class="cards-3">
+        <article class="glass-card shot-card" onclick="openLightbox('assets/brand/banner-hero.webp', 'Arte Oficial — Vero Hub Gateway Unificado')">
+          <img src="assets/brand/banner-hero.webp" alt="Arte Banner Hero Vero Hub">
+          <div class="shot-cap"><strong>Gateway Unificado</strong><small>Visão geral do ecossistema Vero Hub.</small></div>
+        </article>
+        <article class="glass-card shot-card" onclick="openLightbox('assets/brand/quota-pool.webp', 'Arte Oficial — Pool de Cotas Somadas')">
+          <img src="assets/brand/quota-pool.webp" alt="Arte Pool de Cotas">
+          <div class="shot-cap"><strong>Pool de Cotas Free &amp; PRO</strong><small>Aproveitamento máximo das janelas de 5h e semanal.</small></div>
+        </article>
+        <article class="glass-card shot-card" onclick="openLightbox('assets/brand/antigravity-bridge.webp', 'Arte Oficial — Ponte Antigravity &amp; Provedores Externos')">
+          <img src="assets/brand/antigravity-bridge.webp" alt="Arte Antigravity Bridge">
+          <div class="shot-cap"><strong>Ponte OpenAI-Compatível</strong><small>Tradução de tool calls para qualquer backend /v1.</small></div>
+        </article>
+        <article class="glass-card shot-card" onclick="openLightbox('docs/assets/screenshots/dashboard-contas.png', 'Painel Real — Pool de contas com cotas 5h e semanal por grupo')">
+          <img src="docs/assets/screenshots/dashboard-contas.png" alt="Dashboard Contas">
+          <div class="shot-cap"><strong>Pool de Contas ao Vivo</strong><small>Medidores separados para Gemini e Claude/GPT.</small></div>
+        </article>
+        <article class="glass-card shot-card" onclick="openLightbox('docs/assets/screenshots/dashboard-pro.png', 'Painel Real — Contas PRO reconhecidas automaticamente com selo verde')">
+          <img src="docs/assets/screenshots/dashboard-pro.png" alt="Dashboard PRO">
+          <div class="shot-cap"><strong>Detecção Automática PRO</strong><small>Selo PRO garante Neon, Argon, Carbon e Claude 5.5.</small></div>
+        </article>
+        <article class="glass-card shot-card" onclick="openLightbox('docs/assets/screenshots/dashboard-roteamento.png', 'Painel Real — Regras de roteamento e fallback em botões')">
+          <img src="docs/assets/screenshots/dashboard-roteamento.png" alt="Dashboard Roteamento">
+          <div class="shot-cap"><strong>Regras de Roteamento</strong><small>Preferência Free, modelo primário/secundário e Sonar.</small></div>
+        </article>
+        <article class="glass-card shot-card" onclick="openLightbox('docs/assets/screenshots/dashboard-metricas.png', 'Painel Real — Consumo de tokens (14 dias) e eventos ao vivo')">
+          <img src="docs/assets/screenshots/dashboard-metricas.png" alt="Dashboard Métricas">
+          <div class="shot-cap"><strong>Métricas &amp; Eventos</strong><small>Acompanhe cada troca de conta e volume de tokens.</small></div>
+        </article>
+        <article class="glass-card shot-card" onclick="openLightbox('docs/assets/screenshots/dashboard-modelos.png', 'Painel Real — Seleção granular de modelos para o seletor')">
+          <img src="docs/assets/screenshots/dashboard-modelos.png" alt="Dashboard Modelos">
+          <div class="shot-cap"><strong>Seleção de Modelos</strong><small>Apenas os modelos marcados aparecem no Antigravity.</small></div>
+        </article>
+        <article class="glass-card shot-card" onclick="openLightbox('docs/assets/screenshots/dashboard-omniroute.png', 'Painel Real — Integração 1-clique com OmniRoute')">
+          <img src="docs/assets/screenshots/dashboard-omniroute.png" alt="Dashboard OmniRoute">
+          <div class="shot-cap"><strong>Atalho + OmniRoute</strong><small>Preenche http://localhost:20128/v1 automaticamente.</small></div>
+        </article>
+        <article class="glass-card shot-card" onclick="openLightbox('docs/assets/screenshots/dashboard-provedor-externo.png', 'Painel Real — Configuração de Provedor OpenAI-compatível com DPAPI')">
+          <img src="docs/assets/screenshots/dashboard-provedor-externo.png" alt="Dashboard Provedor Externo">
+          <div class="shot-cap"><strong>Provedor Externo + DPAPI</strong><small>Teste de conexão e chave cifrada localmente.</small></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="comparativo">
+      <div class="sec-head">
+        <span class="sec-eyebrow mono">Comparativo Técnico</span>
+        <h2>Extensão de IDE Comum × Vero Hub</h2>
+        <p>Por que um gateway local dedicado supera extensões isoladas.</p>
+      </div>
+      <div class="table-wrap" style="margin-bottom:30px;">
+        <table>
+          <thead>
+            <tr>
+              <th>Recurso</th>
+              <th>Extensão de IDE Comum</th>
+              <th>Vero Hub</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Pool de contas Free e PRO</td><td>❌ Uma conta por vez</td><td>✅ Todas somadas no mesmo pool</td></tr>
+            <tr><td>Troca preventiva antes de esgotar (85%)</td><td>❌</td><td>✅ Swap automático + retry em HTTP 429</td></tr>
+            <tr><td>Separação de grupos (Gemini × Claude/GPT)</td><td>❌</td><td>✅ Esgotar um grupo não bloqueia o outro</td></tr>
+            <tr><td>Modelos externos (OmniRoute/OpenRouter/Ollama)</td><td>❌</td><td>✅ No mesmo chat, como subagentes (selo API)</td></tr>
+            <tr><td>Segurança das credenciais</td><td>Varia</td><td>✅ Criptografia Windows DPAPI 100% local</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="offer-box">
+        <div>
+          <span class="sec-eyebrow mono" style="text-align:left">Teste 14 dias · Licença Grátis 365 dias · Modo Básico</span>
+          <h3 style="font-size:1.65rem;margin:4px 0 10px">Comece agora ou garanta a instalação assistida</h3>
+          <p style="color:var(--muted);margin:0">
+            Experimente por 14 dias com tudo liberado e renove sua licença grátis de 365 dias no portal oficial. Precisa de suporte dedicado ou implantação para equipe? Acesse a página oficial do produto.
+          </p>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <a href="https://tutoria.br5.com.br/produtos/vero-antigravity-hub" class="btn btn-primary" target="_blank" rel="noopener">Acessar Vero Hub Oficial →</a>
+          <a href="https://tutoria.br5.com.br/vero-hub/lista?origem=github" class="btn" target="_blank" rel="noopener">Entrar na Lista de Espera / Ativar</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="lightbox" role="dialog" aria-modal="true" aria-label="Visualização ampliada">
+    <button type="button" id="lightbox-close" aria-label="Fechar visualização">×</button>
+    <img id="lightbox-img" src="assets/brand/banner-hero.webp" alt="">
+    <div id="lightbox-caption"></div>
+  </div>
+
+  <footer>
+    <div class="wrap">
+      Vero Hub — Pool unificado de cotas Google &amp; Ponte OmniRoute ·
+      <a href="https://tutoria.br5.com.br/produtos/vero-antigravity-hub" target="_blank" rel="noopener" style="color:var(--accent)">Portal Oficial</a> ·
+      <a href="https://tutoria.br5.com.br/vero-hub/lista?origem=github" target="_blank" rel="noopener">Lista &amp; Ativação</a> ·
+      <a href="https://github.com/samucamg/Vero-Hub" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // Theme Switcher
+      const orbs = document.querySelectorAll('.orb[data-theme]');
+      function setTheme(theme) {
+        const valid = ['orbita', 'esmeralda', 'carmesim'].includes(theme) ? theme : 'orbita';
+        document.documentElement.setAttribute('data-vero-theme', valid);
+        try { localStorage.setItem('verohub_theme', valid); } catch (e) {}
+        orbs.forEach(o => o.classList.toggle('active', o.dataset.theme === valid));
+      }
+      orbs.forEach(o => o.addEventListener('click', () => setTheme(o.dataset.theme)));
+      try { setTheme(localStorage.getItem('verohub_theme') || 'orbita'); } catch (e) { setTheme('orbita'); }
+
+      // Simulator Tabs
+      const tabs = document.querySelectorAll('.sim-tab[data-sim]');
+      const panes = document.querySelectorAll('.sim-pane');
+      tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          const target = tab.dataset.sim;
+          tabs.forEach(t => t.classList.toggle('active', t === tab));
+          panes.forEach(p => p.classList.toggle('active', p.id === 'pane-' + target));
+        });
+      });
+
+      // Tab 1: Quota Pool & Failover Simulator
+      const initialAccounts = [
+        { id: 0, email: 'dev.free01@gmail.com', tier: 'FREE', gemini: 42, claude: 55, blocked: false },
+        { id: 1, email: 'dev.free02@gmail.com', tier: 'FREE', gemini: 25, claude: 30, blocked: false },
+        { id: 2, email: 'studio.pro01@gmail.com', tier: 'PRO', gemini: 12, claude: 18, blocked: false },
+        { id: 3, email: 'backup.pro02@gmail.com', tier: 'PRO', gemini: 5, claude: 8, blocked: false }
+      ];
+      let accounts = initialAccounts.map(a => ({ ...a }));
+      let activeIdx = 0;
+      let poolLogs = [
+        { cls: 'log-info', text: '[HUB :1831] Pool inicializado: 2 contas FREE + 2 contas PRO conectadas.' },
+        { cls: 'log-ok', text: '[ROTA] Preferir contas FREE ativo — usando dev.free01@gmail.com.' }
+      ];
+
+      function pushPoolLog(cls, text) {
+        poolLogs.unshift({ cls, text });
+        if (poolLogs.length > 8) poolLogs.pop();
+      }
+
+      function findNextHealthy(excludeIdx) {
+        for (let i = 0; i < accounts.length; i++) {
+          if (i !== excludeIdx && !accounts[i].blocked && accounts[i].claude < 85) return i;
+        }
+        return -1;
+      }
+
+      function renderPool() {
+        const container = document.getElementById('pool-accounts');
+        container.innerHTML = accounts.map((acc, idx) => {
+          const isActive = idx === activeIdx && !acc.blocked;
+          const cls = acc.blocked ? 'acc-card blocked' : (isActive ? 'acc-card active-route' : 'acc-card');
+          const statusTxt = acc.blocked ? 'BLOQUEADA (85%/429)' : (isActive ? '● EM ROTA ATIVA' : 'STANDBY NO POOL');
+          const statusCol = acc.blocked ? '#f87171' : (isActive ? '#34d399' : '#94a3b8');
+          return `
+            <div class="${cls}">
+              <div class="acc-top">
+                <span class="acc-email">${acc.email}</span>
+                <span class="tier-badge ${acc.tier === 'PRO' ? 'tier-pro' : 'tier-free'}">${acc.tier}</span>
+              </div>
+              <div class="mono" style="font-size:0.72rem;color:${statusCol};margin-bottom:6px">${statusTxt}</div>
+              <div class="meter-row">
+                <div class="meter-label"><span>Grupo Gemini</span><span>${acc.gemini}%</span></div>
+                <div class="prog-track"><div class="prog-fill ${acc.gemini >= 85 ? 'warn' : 'ok'}" style="width:${acc.gemini}%"></div></div>
+              </div>
+              <div class="meter-row">
+                <div class="meter-label"><span>Grupo Claude &amp; GPT</span><span>${acc.claude}%</span></div>
+                <div class="prog-track"><div class="prog-fill ${acc.claude >= 85 ? 'warn' : ''}" style="width:${acc.claude}%"></div></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        document.getElementById('pool-active-lbl').textContent =
+          accounts[activeIdx] && !accounts[activeIdx].blocked
+            ? 'Rota atual: ' + accounts[activeIdx].email + ' (' + accounts[activeIdx].tier + ')'
+            : 'Todas as contas esgotadas — clique em Resetar Pool';
+
+        document.getElementById('pool-log').innerHTML = poolLogs
+          .map(l => `<div class="${l.cls}">${l.text}</div>`)
+          .join('');
+      }
+
+      document.getElementById('btn-add-req').addEventListener('click', () => {
+        const cur = accounts[activeIdx];
+        if (!cur || cur.blocked) {
+          pushPoolLog('log-err', '[ERRO] Nenhuma conta livre. Clique em Resetar Pool.');
+          renderPool();
+          return;
+        }
+        cur.claude = Math.min(100, cur.claude + 15);
+        cur.gemini = Math.min(100, cur.gemini + 10);
+        pushPoolLog('log-ok', `[200 OK] Chamada atendida por ${cur.email} (${cur.tier}) · Claude ${cur.claude}%`);
+        if (cur.claude >= 85) {
+          cur.blocked = true;
+          const next = findNextHealthy(activeIdx);
+          if (next !== -1) {
+            pushPoolLog('log-warn', `[SENTINELA 85%] ${cur.email} atingiu ${cur.claude}% → failover para ${accounts[next].email}!`);
+            activeIdx = next;
+          } else {
+            pushPoolLog('log-err', '[POOL] Todas as contas atingiram >=85%.');
+          }
+        }
+        renderPool();
+      });
+
+      document.getElementById('btn-sim-85').addEventListener('click', () => {
+        const cur = accounts[activeIdx];
+        if (!cur || cur.blocked) return;
+        cur.claude = 86;
+        cur.blocked = true;
+        const next = findNextHealthy(activeIdx);
+        if (next !== -1) {
+          pushPoolLog('log-warn', `[85% ATINGIDO] ${cur.email} pausada → troca preventiva para ${accounts[next].email} (${accounts[next].tier}).`);
+          activeIdx = next;
+        } else {
+          pushPoolLog('log-err', `[85% ATINGIDO] ${cur.email} pausada e sem contas reserva.`);
+        }
+        renderPool();
+      });
+
+      document.getElementById('btn-sim-429').addEventListener('click', () => {
+        const cur = accounts[activeIdx];
+        if (!cur || cur.blocked) return;
+        cur.blocked = true;
+        const next = findNextHealthy(activeIdx);
+        if (next !== -1) {
+          pushPoolLog('log-err', `[HTTP 429] Rate limit em ${cur.email} — retry transparente em ${accounts[next].email} (contexto preservado).`);
+          activeIdx = next;
+        } else {
+          pushPoolLog('log-err', '[HTTP 429] Sem contas reserva disponíveis no momento.');
+        }
+        renderPool();
+      });
+
+      document.getElementById('btn-reset-pool').addEventListener('click', () => {
+        accounts = initialAccounts.map(a => ({ ...a }));
+        activeIdx = 0;
+        poolLogs = [
+          { cls: 'log-info', text: '[HUB :1831] Pool reiniciado com folga total.' },
+          { cls: 'log-ok', text: '[ROTA] Ativa: dev.free01@gmail.com (FREE).' }
+        ];
+        renderPool();
+      });
+      renderPool();
+
+      // Tab 2: Layers & OmniRoute Simulator
+      let currentLayer = 'vero-rapido';
+      let currentProv = 'Google Pool';
+      const layerMeta = {
+        'vero-rapido': { model: 'gemini-3.5-flash-lite', lat: '190 ms', cost: '$0.00 (Free 1º)', desc: 'Camada de triagem, busca textual e leitura de múltiplos arquivos priorizando contas Free.' },
+        'vero-equilibrado': { model: 'gemini-4-hydrogen', lat: '420 ms', cost: '$0.00 (Pool)', desc: 'Camada padrão para testes locais, lint e correções intermediárias com equilíbrio entre velocidade e precisão.' },
+        'vero-profundo': { model: 'claude-5-5 / gemini-4-argon', lat: '980 ms', cost: 'Conta PRO', desc: 'Raciocínio arquitetural profundo e auditoria crítica direcionados exclusivamente para contas PRO.' },
+        'vero-fallback': { model: 'deepseek-v3 / omni-auto', lat: '540 ms', cost: 'Contingência', desc: 'Acionada automaticamente após HTTP 429 ou timeout sem interromper a conversa principal.' }
+      };
+      const provMeta = {
+        'Google Pool': { ep: 'http://127.0.0.1:1831/v1 (Google Cloud Code)', sec: 'OAuth + DPAPI', suffix: '' },
+        'OmniRoute': { ep: 'http://localhost:20128/v1 (Selo API)', sec: 'DPAPI Local', suffix: 'via OmniRoute' },
+        'OpenRouter': { ep: 'https://openrouter.ai/api/v1 (Selo API)', sec: 'DPAPI Local', suffix: 'via OpenRouter' },
+        'Groq': { ep: 'https://api.groq.com/openai/v1 (Selo API)', sec: 'DPAPI Local', suffix: 'via Groq LPU' },
+        'DeepSeek': { ep: 'https://api.deepseek.com/v1 (Selo API)', sec: 'DPAPI Local', suffix: 'via DeepSeek API' },
+        'Ollama': { ep: 'http://localhost:11434/v1 (Local)', sec: '100% Offline', suffix: 'via Ollama Local' }
+      };
+
+      function updateRoutingView() {
+        const l = layerMeta[currentLayer];
+        const p = provMeta[currentProv];
+        document.getElementById('rt-badge').textContent = `${currentLayer.toUpperCase()} · ${currentProv.toUpperCase()}`;
+        document.getElementById('rt-endpoint').textContent = p.ep;
+        document.getElementById('rt-title').textContent = `${l.model} ${p.suffix}`.trim();
+        document.getElementById('rt-desc').textContent = l.desc;
+        document.getElementById('rt-model').textContent = l.model;
+        document.getElementById('rt-latency').textContent = currentProv === 'Groq' ? '140 ms' : (currentProv === 'Ollama' ? 'Local GPU' : l.lat);
+        document.getElementById('rt-cost').textContent = currentProv === 'Ollama' ? '$0.00 (Offline)' : l.cost;
+        document.getElementById('rt-sec').textContent = p.sec;
+      }
+
+      document.querySelectorAll('.layer-btn[data-layer]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.layer-btn[data-layer]').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          currentLayer = btn.dataset.layer;
+          updateRoutingView();
+        });
+      });
+      document.querySelectorAll('.prov-btn[data-prov]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.prov-btn[data-prov]').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          currentProv = btn.dataset.prov;
+          updateRoutingView();
+        });
+      });
+      updateRoutingView();
+
+      // Tab 3: Windows 3-Step Installer & DPAPI Simulator
+      const installLogs = [
+        ['[*] Extraindo Vero-Hub_windows_amd64.zip...', '[OK] vero-hub.exe e Instalar.bat prontos na pasta do usuário.'],
+        ['[*] Executando Instalar.bat (sem privilégios de administrador)...', '[OK] Atalho "Vero Hub" criado na Área de Trabalho e Menu Iniciar · Porta :1831 ativa.'],
+        ['[*] Importando conta ativa e cifrando segredos com Windows DPAPI...', '[PRONTO] Contas Free/PRO e chaves OpenAI protegidas localmente com DPAPI.']
+      ];
+      const stepBtns = document.querySelectorAll('#install-steps .step-btn');
+      const termLines = document.getElementById('term-lines');
+      const installBar = document.getElementById('install-bar');
+      const installPct = document.getElementById('install-pct');
+      const installStatus = document.getElementById('install-status');
+      let installTimer = null;
+
+      function renderInstallStep(idx) {
+        stepBtns.forEach((b, i) => {
+          b.classList.toggle('active', i === idx);
+          b.classList.toggle('done', i < idx || (idx === 2 && i === 2));
+        });
+        const pct = Math.round(((idx + 1) / installLogs.length) * 100);
+        installBar.style.width = pct + '%';
+        installPct.textContent = 'Progresso: ' + pct + '%';
+        installStatus.textContent = pct === 100 ? 'Hub pronto com DPAPI' : `Passo ${idx + 1} de 3`;
+        const lines = [`<div class="term-cmd">C:\\Users\\Dev&gt; Instalar.bat --passo ${idx + 1}</div>`];
+        for (let i = 0; i <= idx; i++) {
+          lines.push(`<div>${installLogs[i][0]}</div>`);
+          lines.push(`<div class="term-ok">${installLogs[i][1]}</div>`);
+        }
+        termLines.innerHTML = lines.join('');
+      }
+      stepBtns.forEach((btn, idx) => btn.addEventListener('click', () => {
+        if (installTimer) { clearInterval(installTimer); installTimer = null; }
+        renderInstallStep(idx);
+      }));
+      document.getElementById('btn-run-install').addEventListener('click', () => {
+        if (installTimer) clearInterval(installTimer);
+        let cur = 0;
+        renderInstallStep(0);
+        installTimer = setInterval(() => {
+          cur++;
+          if (cur >= installLogs.length) {
+            clearInterval(installTimer);
+            installTimer = null;
+            return;
+          }
+          renderInstallStep(cur);
+        }, 700);
+      });
+      renderInstallStep(0);
+
+      // Lightbox
+      const lb = document.getElementById('lightbox');
+      const lbImg = document.getElementById('lightbox-img');
+      const lbCap = document.getElementById('lightbox-caption');
+      window.openLightbox = function (src, caption) {
+        lbImg.src = src;
+        lbImg.alt = caption || '';
+        lbCap.textContent = caption || '';
+        lb.classList.add('open');
+      };
+      function closeLightbox() { lb.classList.remove('open'); }
+      document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+      lb.addEventListener('click', (e) => { if (e.target === lb) closeLightbox(); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
+    })();
+  </script>
+</body>
+</html>
