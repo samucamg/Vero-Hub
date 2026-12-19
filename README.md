@@ -6,15 +6,16 @@
   <img src="assets/brand/banner-hero.webp" alt="Vero Hub Banner" width="100%">
 </p>
 
+[![Download v0.5.0](https://img.shields.io/github/v/release/samucamg/Vero-Hub?style=for-the-badge&label=Baixar%20Windows&color=0ea5e9)](https://github.com/samucamg/Vero-Hub/releases/latest)
 [![Freeware](https://img.shields.io/badge/Licença-Freeware_365_Dias-00E5FF?style=for-the-badge&logo=shield&logoColor=00E5FF)](https://tutoria.br5.com.br/vero-hub/ativar)
 [![Pool Free & PRO](https://img.shields.io/badge/Cotas-Pool_Free_%26_PRO-8B5CF6?style=for-the-badge&logo=google&logoColor=8B5CF6)](https://samucamg.github.io/Vero-Hub/)
 [![Failover 85%](https://img.shields.io/badge/Failover-85%25_%26_HTTP_429-10B981?style=for-the-badge&logo=fastapi&logoColor=10B981)](https://samucamg.github.io/Vero-Hub/)
 [![OpenAI Bridge](https://img.shields.io/badge/Bridge-OpenAI_%26_OmniRoute-F59E0B?style=for-the-badge&logo=openai&logoColor=F59E0B)](https://github.com/diegosouzapw/OmniRoute)
 [![Windows DPAPI](https://img.shields.io/badge/Segurança-Local_DPAPI-E11D48?style=for-the-badge&logo=windows&logoColor=E11D48)](.github/SECURITY.md)
 
-[🇧🇷 Português (Brasil)](#-por-que-isso-muda-o-jogo) · [🇺🇸 English](README-en.md)
+[🇧🇷 Português (Brasil)](#-por-que-isso-muda-o-jogo) · [🇺🇸 English](README-en.md) · [📋 Changelog](CHANGELOG.md)
 
-[🚀 **Testar Simulador Interativo ao Vivo**](https://samucamg.github.io/Vero-Hub/) &nbsp;·&nbsp; [🛒 **Instalação Profissional & Suporte**](https://tutoria.br5.com.br/produtos/vero-antigravity-hub) &nbsp;·&nbsp; [🔑 **Lista & Ativação**](https://tutoria.br5.com.br/vero-hub/lista?origem=github)
+[⬇️ **Baixar v0.5.0 (Windows)**](https://github.com/samucamg/Vero-Hub/releases/latest) &nbsp;·&nbsp; [🌐 **Site Oficial & Trilha**](https://verohub.br5.com.br/) &nbsp;·&nbsp; [🚀 **Simulador Interativo**](https://samucamg.github.io/Vero-Hub/) &nbsp;·&nbsp; [🔑 **Ativar Licença Grátis**](https://tutoria.br5.com.br/vero-hub/ativar)
 
 </div>
 
@@ -31,9 +32,11 @@ HTTP 429 RESOURCE_EXHAUSTED
 Você troca de conta na mão, reabre, perde o contexto. Com o **Vero Hub** isso deixa de existir:
 
 - 🔁 **Troca de conta automática aos 85%:** Quando uma conta chega a **85% de uso** num grupo de cota (Gemini ou Claude e GPT), as próximas chamadas vão para outra conta com folga. Se mesmo assim vier um `HTTP 429`, a chamada é repetida em outra conta, sem perder o contexto.
-- 💰 **Cotas unificadas (5h e semanal):** Lê a cota real de cada conta nas janelas de **5 horas** e **semanal**, usando primeiro a que vai renovar antes.
-- 👑 **Reconhece contas PRO automaticamente:** Contas pagas ganham o selo **PRO** no painel e recebem os modelos exclusivos (Claude 5.5, Gemini 4 Neon, Argon, Carbon). Modelos servidos por contas grátis vão primeiro para as Free (opção *"Preferir Contas Free"*).
-- 🧠 **Modelos externos no mesmo chat:** Qualquer API compatível com OpenAI (OmniRoute, OpenRouter, Groq, DeepSeek, Ollama, LM Studio) aparece no seletor do Antigravity com o selo **API**, podendo rodar como **subagentes ou executores** (`vero-rapido`, `vero-equilibrado`, `vero-profundo`, `vero-fallback`) na mesma conversa.
+- 💰 **Cotas unificadas (5h e semanal):** Lê a cota real de cada conta nas janelas de **5 horas** e **semanal**, com contagem regressiva até o reset no painel, usando primeiro a que vai renovar antes.
+- 👑 **Reconhece contas PRO automaticamente:** Contas pagas ganham o selo **PRO** no painel e recebem os modelos exclusivos (Claude 5.5, Gemini 4 Neon, Argon, Carbon). Com a opção *"Preferir Contas Free"*, modelos Flash, Hydrogen e as 6 variantes do **Gemini Helium** vão primeiro para as contas grátis.
+- 🧠 **Modelos externos no mesmo chat e painel PT/EN/ES:** Qualquer API compatível com OpenAI (OmniRoute, Google AI Studio, OpenRouter, Groq, DeepSeek, Ollama, LM Studio) aparece no seletor do Antigravity com o selo **API**, com suporte a **múltiplas chaves** e **cooldown isolado por modelo**, podendo rodar nas camadas `vero-rapido`, `vero-equilibrado`, `vero-profundo` e `vero-fallback`.
+- 🧩 **Claude Code (`/v1/messages`) e Codex (`/v1/responses`):** O Hub também atua como gateway local para o Claude Code (extensão da IDE) e para o Codex (incluindo perfil `vero` e `/v1/codex/models`), além de expor o **Esquadrão Vero** via MCP.
+- 🛡️ **Política por camada (`modelpolicy`) e Privacy Mode:** Regras configuráveis por camada com telemetria local de decisões, **Privacy Mode (tecla `P`)** para ocultar dados sensíveis antes de gravar a tela e **Túnel Cloudflare** opcional (Quick Tunnel ou Zero Trust).
 
 > ✨ **Quer testar o pool de cotas, o failover aos 85%/429, o roteador de camadas e o instalador em 3 passos?** Acesse o [Simulador Interativo ao Vivo no GitHub Pages](https://samucamg.github.io/Vero-Hub/).
 
@@ -72,7 +75,8 @@ Você troca de conta na mão, reabre, perde o contexto. Com o **Vero Hub** isso 
           ▼
   🧲 Vero Hub
           │
-          ├─ modelo externo (selo API)   → 🌐 traduz para /v1/chat/completions (OmniRoute, agregador, local...)
+          ├─ gateway local (entrada)       → 🔌 /v1/messages (Claude Code) e /v1/responses (Codex)
+          ├─ modelo externo (selo API)     → 🌐 na saída, traduz para /v1/chat/completions (OmniRoute, Google AI Studio, local...)
           │
           │  modelo Google: avalia o grupo de cota (Gemini | Claude e GPT) e o tipo da conta (PRO | Free)
           ├─ grupo ≥ 80% na conta        → 🔔 alerta no painel
@@ -98,11 +102,26 @@ Você troca de conta na mão, reabre, perde o contexto. Com o **Vero Hub** isso 
 - **`vero-profundo`:** Arquitetura, auditoria crítica, segurança e bugs complexos.
 - **`vero-fallback`:** Acionado automaticamente após erro, timeout ou `HTTP 429` de outra camada.
 
-#### <img src="docs/assets/omniroute-logo.png" alt="" width="24" align="center"/> Integração com OmniRoute, OpenRouter, Groq, DeepSeek e Ollama
+As regras de roteamento por camada (`modelpolicy`) ficam configuráveis no painel, com telemetria local de decisões (`policytelemetry`) e rotação automática de múltiplas chaves com cooldown isolado por modelo.
+
+### 🤖 Esquadrão Vero (MCP), Claude Code e Codex
+
+- **Esquadrão Vero (MCP):** Dispara até **6 subagentes em paralelo** usando seus modelos externos. Começa em modo **somente leitura** por padrão (escrita em arquivos e execução de comandos ficam atrás de chaves separadas no painel e na chamada). Requer licença ativa ou período de teste.
+- **Claude Code (`/v1/messages`):** Use o botão **"Configurar Claude Code"** no painel ou `vero-hub claude-setup --agents` para conectar a extensão da IDE ao Hub usando suas camadas virtuais.
+- **Codex (`/v1/responses`):** Use o botão **"Configurar Codex"** no painel ou `vero-hub codex-setup --agents --instructions` para registrar o Hub no `config.toml` (mantendo seu login ChatGPT), criar o perfil `vero`, configurar o Esquadrão Vero via MCP e adicionar os subagentes por camada.
+
+> **Nota sobre rotas:** o gateway local expõe `/v1/messages` (Anthropic) e `/v1/responses` (Codex) na **entrada**. O endpoint `/v1/chat/completions` é usado apenas na **saída**, ao traduzir chamadas para provedores externos compatíveis com OpenAI.
+
+#### <img src="docs/assets/omniroute-logo.png" alt="" width="24" align="center"/> Integração com OmniRoute
 1. Instale e abra o **[OmniRoute](https://github.com/diegosouzapw/OmniRoute)** (`http://localhost:20128`) e gere uma API key.
-2. No painel do Hub, clique em **+ OmniRoute** (nome e endpoint `http://localhost:20128/v1` já vêm preenchidos).
-3. Cole a chave, clique em **Testar conexão**, **Salvar**, depois **Buscar modelos** e marque apenas os desejados.
+2. No painel do Hub, clique em **+ OmniRoute** (nome, sigla `OMNI` e endpoint `http://localhost:20128/v1` já vêm preenchidos).
+3. Cole a chave, clique em **Salvar** e depois em **Buscar modelos** (o teste de conexão direto bloqueia endereços locais por segurança). Marque apenas os desejados e salve.
 4. Reinicie o Hub: os modelos aparecem no seletor do Antigravity com o selo **API**.
+
+#### Google AI Studio (API direta)
+1. Gere uma chave em [aistudio.google.com](https://aistudio.google.com/apikey) e clique em **+ Google AI Studio** no painel (`GAI` e `https://generativelanguage.googleapis.com/v1beta/openai` vêm preenchidos).
+2. Cole uma ou mais chaves (uma por linha para rodízio automático e failover 429), clique em **Testar conexão**, **Salvar** e depois **Buscar modelos**.
+3. As assinaturas de pensamento (`thought_signature`) em chamadas de ferramenta do Gemini 3 são encaminhadas automaticamente.
 
 ---
 
@@ -112,17 +131,17 @@ Você troca de conta na mão, reabre, perde o contexto. Com o **Vero Hub** isso 
   <img src="assets/sims/install-flow.svg" alt="Fluxo de Instalação Windows em 3 Passos com DPAPI" width="100%">
 </p>
 
-1. **Baixe** o arquivo `Vero-Hub_..._windows_amd64.zip` (entre na [lista de espera](https://tutoria.br5.com.br/vero-hub/lista?origem=github)).
+1. **Baixe** o arquivo `Vero-Hub_v0.5.0_windows_amd64.zip` na página de [Releases](https://github.com/samucamg/Vero-Hub/releases/latest) (confira opcionalmente o SHA-256 com `checksums.txt`).
 2. **Extraia** o zip e dê **dois cliques em `Instalar.bat`**. Ele instala na sua pasta de usuário (sem pedir administrador) e cria o atalho **"Vero Hub"** na Área de Trabalho e no Menu Iniciar.
-3. O painel abre em `http://127.0.0.1:1831`. Clique em **Add Account** e conecte suas contas Google (Free e PRO).
+3. O painel (em **PT**, **EN** ou **ES**) abre em `http://127.0.0.1:1831`. Clique em **Add Account** e conecte suas contas Google (Free e PRO).
 
-> **Requisito:** Ter o **Google Antigravity 2.0** (app/CLI) ou a **Antigravity IDE** instalado. Para túneis Cloudflare (opcional): `winget install --id Cloudflare.cloudflared`.
+> **Requisito:** Ter o **Google Antigravity 2.0** (app/CLI) ou a **Antigravity IDE** instalado. Para túneis Cloudflare opcionais (Quick Tunnel em 1 clique ou Zero Trust): `winget install --id Cloudflare.cloudflared`.
 
-### 🔑 Licença Grátis (365 dias) & Segurança Local
-- **Teste de 14 dias:** Tudo liberado durante o período de teste.
-- **Depois do teste:** Ative sua **licença grátis de 365 dias** (renovável gratuitamente) em [tutoria.br5.com.br/vero-hub/ativar](https://tutoria.br5.com.br/vero-hub/ativar).
-- **Modo básico (sem licença):** 1 conta ativa + 1 modelo externo.
-- **Privacidade:** Login Google via OAuth2 + PKCE, chaves criptografadas com **DPAPI** no Windows e **zero telemetria**.
+### 🔑 Licença Grátis (14d → 365d → básico) & Segurança Local
+- **14 dias iniciais de teste:** Todos os recursos liberados automaticamente na instalação.
+- **Depois do teste:** Ative sua **licença grátis de 365 dias** (renovação também gratuita) em [tutoria.br5.com.br/vero-hub/ativar](https://tutoria.br5.com.br/vero-hub/ativar).
+- **Modo básico (sem licença):** 1 conta ativa, sem troca automática, 1 modelo externo e **Esquadrão Vero desligado**.
+- **Privacidade & Privacy Mode:** Login Google via OAuth2 + PKCE, chaves criptografadas com **DPAPI** no Windows, **zero telemetria** e **Privacy Mode (tecla `P`)** para ocultar dados sensíveis no painel antes de gravar a tela.
 
 ---
 
@@ -144,9 +163,10 @@ Você troca de conta na mão, reabre, perde o contexto. Com o **Vero Hub** isso 
 
 ## 🧑‍💼 Instalação Profissional & Ecossistema
 
+- 🌐 **Site Oficial & Trilha de Aulas:** [verohub.br5.com.br](https://verohub.br5.com.br/) · **Portal:** [tutoria.br5.com.br](https://tutoria.br5.com.br/) · **Changelog:** [CHANGELOG.md](CHANGELOG.md)
 - 🛒 **Instalação Profissional (opcional — R$ 100,00):** Quer que nossa equipe instale e configure tudo para você? Acesse [tutoria.br5.com.br/produtos/vero-antigravity-hub](https://tutoria.br5.com.br/produtos/vero-antigravity-hub).
 - ⚡ **VeroRoute Edge:** Trabalha em conjunto com o [VeroRoute Edge](https://github.com/samucamg/veroroute-edge) (AI Gateway serverless em Cloudflare Workers).
-- 🌐 **Portal:** [tutoria.br5.com.br](https://tutoria.br5.com.br/) · 📺 **YouTube:** [@SamucaTutoriais](https://www.youtube.com/@SamucaTutoriais)
+- 📺 **YouTube:** [@SamucaTutoriais](https://www.youtube.com/@SamucaTutoriais) · 💬 **Lista de Avisos:** [tutoria.br5.com.br/vero-hub/lista](https://tutoria.br5.com.br/vero-hub/lista?origem=github)
 
 ---
 
