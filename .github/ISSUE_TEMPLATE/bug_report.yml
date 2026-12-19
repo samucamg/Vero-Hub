@@ -51,7 +51,7 @@ body:
         - Versão do Vero Hub: [mostrada no topo do painel, ao lado do título]
         - Google Antigravity: [ ] 2.0 (app/CLI)  [ ] IDE  -- versão: [ex.: 2.0.x]
         - Tipos de conta em uso: [ ] Free  [ ] PRO
-        - Provedores externos usados (OmniRoute, Ollama, outro): [opcional]
+        - Provedores externos usados (Ollama, outro): [opcional]
     validations:
       required: true
 

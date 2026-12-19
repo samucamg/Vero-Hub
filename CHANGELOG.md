@@ -9,7 +9,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 - **Gemini Helium routing to Free accounts:** *"Preferir Contas Free"* / *"Prefer Free Accounts"* now includes all 6 Gemini Helium variants alongside Flash and Hydrogen.
-- **OmniRoute 1-click preset:** the **+ OmniRoute** button pre-fills the name, `OMNI` code, and `http://localhost:20128/v1`. Save and click **Buscar modelos** (direct connection tests block local addresses for security).
 - **Claude Code gateway (Anthropic Messages):** port `1831` serves `POST /v1/messages` and `GET /v1/models` for the Claude Code extension in Antigravity IDE (`vero-hub claude-setup` and the **"Configurar Claude Code"** button).
 - **Codex gateway (`POST /v1/responses`):** supports Codex with `/v1/responses`, `/v1/responses/compact` (where supported), and `/v1/codex/models`. The **"Configurar Codex"** button (or `vero-hub codex-setup --agents --instructions`) registers the Hub in `config.toml` while preserving your ChatGPT login, creates the `vero` profile, wires Esquadrão Vero MCP, and adds tier subagents.
 - **Virtual tiers (`vero-rapido`, `vero-equilibrado`, `vero-profundo`, `vero-fallback`):** pre-stream failover with a 60s cooldown for failing models, reserved selector slots `M1646`–`M1649`, and layer routing policies (`modelpolicy`) with local decision telemetry (`policytelemetry`).
@@ -35,7 +34,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - First public Windows release of Vero Hub.
 - Unified Google Free & PRO quota pooling with automatic account switching at 85% usage per quota group (Gemini; Claude & GPT).
 - Automatic PRO account detection so exclusive models go to PRO accounts and shared models prefer Free accounts.
-- External OpenAI-compatible models (OmniRoute, DeepSeek, Groq, Ollama, etc.) directly inside the Google Antigravity model picker.
+- External OpenAI-compatible models (DeepSeek, Groq, Ollama, etc.) directly inside the Google Antigravity model picker.
 - Free licensing flow: 14-day full trial, then free 365-day activation (free renewal) at `https://tutoria.br5.com.br/vero-hub/ativar`; basic mode without a license (1 active account, no auto-switching, 1 external model).
 
 ## [0.2.0] - 2026-09-05

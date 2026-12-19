@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="dark">
-  <title>Vero Hub — Pool Unificado de Cotas Google &amp; Roteamento OmniRoute | Simulador Interativo</title>
-  <meta name="description" content="Todas as cotas das suas contas Google Free e PRO somadas num só hub, com failover automático aos 85% ou HTTP 429 sem perder contexto, roteamento de subagentes e modelos OpenAI-compatíveis via OmniRoute.">
+  <title>Vero Hub — Pool Unificado de Cotas Google &amp; Modelos Externos | Simulador Interativo</title>
+  <meta name="description" content="Todas as cotas das suas contas Google Free e PRO somadas num só hub, com failover automático aos 85% ou HTTP 429 sem perder contexto, roteamento de subagentes e modelos OpenAI-compatíveis.">
   <link rel="icon" href="docs/assets/logo.png">
   <style>
     :root,
@@ -274,7 +274,7 @@
     .log-err { color: #f87171; }
     .log-info { color: var(--accent); }
 
-    /* Layers & OmniRoute Simulator */
+    /* Layers & Providers Simulator */
     .layer-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 16px; }
     .layer-btn, .prov-btn {
       text-align: left; padding: 12px; border-radius: 12px; border: 1px solid var(--line);
@@ -374,7 +374,7 @@
 </head>
 <body>
   <div class="top-strip">
-    <strong>Vero Hub</strong> · Pool unificado de contas Google Free &amp; PRO + Modelos OpenAI-compatíveis (OmniRoute) no mesmo chat · <strong>100% local com DPAPI Windows</strong>
+    <strong>Vero Hub</strong> · Pool unificado de contas Google Free &amp; PRO + Modelos OpenAI-compatíveis no mesmo chat · <strong>100% local com DPAPI Windows</strong>
   </div>
 
   <header class="navbar">
@@ -408,7 +408,7 @@
       </div>
       <h1>Todas as suas cotas Google, <span class="grad">Free e PRO, somadas</span> num só Hub.</h1>
       <p class="hero-sub">
-        Chega de perder contexto no meio da tarefa com <code>HTTP 429 RESOURCE_EXHAUSTED</code>. O Vero Hub une suas contas Google, troca antes de esgotar e injeta modelos externos via OmniRoute, OpenRouter ou Ollama no mesmo chat do Antigravity.
+        Chega de perder contexto no meio da tarefa com <code>HTTP 429 RESOURCE_EXHAUSTED</code>. O Vero Hub une suas contas Google, troca antes de esgotar e injeta modelos externos via OpenRouter ou Ollama no mesmo chat do Antigravity.
       </p>
       <div class="hero-ctas">
         <a href="#simulador" class="btn btn-primary">Testar Simulador Interativo ↓</a>
@@ -416,7 +416,7 @@
         <a href="https://tutoria.br5.com.br/vero-hub/lista?origem=github" class="btn" target="_blank" rel="noopener">Entrar na Lista / Ativar Licença</a>
       </div>
 
-      <div class="hero-media" onclick="openLightbox('assets/brand/banner-hero.webp', 'Vero Hub — Pool unificado de contas Free &amp; PRO com failover automático e ponte OmniRoute')">
+      <div class="hero-media" onclick="openLightbox('assets/brand/banner-hero.webp', 'Vero Hub — Pool unificado de contas Free &amp; PRO com failover automático e modelos externos')">
         <img src="assets/brand/banner-hero.webp" alt="Vero Hub Banner Hero">
         <div class="hero-media-cap">
           <span class="mono" style="color:var(--accent)">● Proxy Local :1831 · Antigravity 2.0 (App/CLI) &amp; IDE</span>
@@ -444,7 +444,7 @@
           </div>
           <div class="sim-tabs" role="tablist">
             <button type="button" class="sim-tab active" data-sim="pool">⚡ Pool de Cotas &amp; Failover</button>
-            <button type="button" class="sim-tab" data-sim="layers">🧠 Camadas &amp; OmniRoute</button>
+            <button type="button" class="sim-tab" data-sim="layers">🧠 Camadas &amp; Provedores</button>
             <button type="button" class="sim-tab" data-sim="install">📦 Instalação 3 Passos &amp; DPAPI</button>
           </div>
         </div>
@@ -465,7 +465,7 @@
             <div class="live-log" id="pool-log"></div>
           </div>
 
-          <!-- TAB 2: CAMADAS & OMNIROUTE -->
+          <!-- TAB 2: CAMADAS & PROVEDORES -->
           <div class="sim-pane" id="pane-layers">
             <p style="color:var(--muted);font-size:0.9rem;margin-top:0">1. Escolha a <strong>camada de subagente</strong> no Antigravity:</p>
             <div class="layer-grid" id="layer-grid">
@@ -490,7 +490,6 @@
             <p style="color:var(--muted);font-size:0.9rem;margin:14px 0 8px">2. Ou direcione para um <strong>provedor externo OpenAI-compatível</strong> (selo <code class="mono">API</code>):</p>
             <div class="prov-grid" id="prov-grid">
               <button type="button" class="prov-btn active" data-prov="Google Pool">Google Pool (Free/PRO)</button>
-              <button type="button" class="prov-btn" data-prov="OmniRoute">OmniRoute (:20128)</button>
               <button type="button" class="prov-btn" data-prov="OpenRouter">OpenRouter</button>
               <button type="button" class="prov-btn" data-prov="Groq">Groq</button>
               <button type="button" class="prov-btn" data-prov="DeepSeek">DeepSeek</button>
@@ -575,10 +574,10 @@
             <small>Desvia chamadas antes do esgotamento e repete 429 na conta reserva em milissegundos.</small>
           </div>
         </article>
-        <article class="glass-card shot-card" onclick="openLightbox('assets/sims/subagent-layers.svg', 'Roteamento inteligente das camadas de subagentes e ponte OmniRoute')">
-          <img src="assets/sims/subagent-layers.svg" alt="Roteamento de Camadas e OmniRoute">
+        <article class="glass-card shot-card" onclick="openLightbox('assets/sims/subagent-layers.svg', 'Roteamento inteligente das camadas de subagentes e modelos externos')">
+          <img src="assets/sims/subagent-layers.svg" alt="Roteamento de Camadas e Provedores">
           <div class="shot-cap">
-            <strong>3. Camadas de Subagentes &amp; OmniRoute</strong>
+            <strong>3. Camadas de Subagentes &amp; Provedores</strong>
             <small>Combina vero-rapido, vero-equilibrado, vero-profundo e APIs OpenAI-compatíveis.</small>
           </div>
         </article>
@@ -631,10 +630,6 @@
           <img src="docs/assets/screenshots/dashboard-modelos.png" alt="Dashboard Modelos">
           <div class="shot-cap"><strong>Seleção de Modelos</strong><small>Apenas os modelos marcados aparecem no Antigravity.</small></div>
         </article>
-        <article class="glass-card shot-card" onclick="openLightbox('docs/assets/screenshots/dashboard-omniroute.png', 'Painel Real — Integração 1-clique com OmniRoute')">
-          <img src="docs/assets/screenshots/dashboard-omniroute.png" alt="Dashboard OmniRoute">
-          <div class="shot-cap"><strong>Atalho + OmniRoute</strong><small>Preenche http://localhost:20128/v1 automaticamente.</small></div>
-        </article>
         <article class="glass-card shot-card" onclick="openLightbox('docs/assets/screenshots/dashboard-provedor-externo.png', 'Painel Real — Configuração de Provedor OpenAI-compatível com DPAPI')">
           <img src="docs/assets/screenshots/dashboard-provedor-externo.png" alt="Dashboard Provedor Externo">
           <div class="shot-cap"><strong>Provedor Externo + DPAPI</strong><small>Teste de conexão e chave cifrada localmente.</small></div>
@@ -661,7 +656,7 @@
             <tr><td>Pool de contas Free e PRO</td><td>❌ Uma conta por vez</td><td>✅ Todas somadas no mesmo pool</td></tr>
             <tr><td>Troca preventiva antes de esgotar (85%)</td><td>❌</td><td>✅ Swap automático + retry em HTTP 429</td></tr>
             <tr><td>Separação de grupos (Gemini × Claude/GPT)</td><td>❌</td><td>✅ Esgotar um grupo não bloqueia o outro</td></tr>
-            <tr><td>Modelos externos (OmniRoute/OpenRouter/Ollama)</td><td>❌</td><td>✅ No mesmo chat, como subagentes (selo API)</td></tr>
+            <tr><td>Modelos externos (OpenRouter/Ollama)</td><td>❌</td><td>✅ No mesmo chat, como subagentes (selo API)</td></tr>
             <tr><td>Segurança das credenciais</td><td>Varia</td><td>✅ Criptografia Windows DPAPI 100% local</td></tr>
           </tbody>
         </table>
@@ -692,7 +687,7 @@
 
   <footer>
     <div class="wrap">
-      Vero Hub — Pool unificado de cotas Google &amp; Ponte OmniRoute ·
+      Vero Hub — Pool unificado de cotas Google &amp; Modelos Externos ·
       <a href="https://tutoria.br5.com.br/produtos/vero-antigravity-hub" target="_blank" rel="noopener" style="color:var(--accent)">Portal Oficial</a> ·
       <a href="https://tutoria.br5.com.br/vero-hub/lista?origem=github" target="_blank" rel="noopener">Lista &amp; Ativação</a> ·
       <a href="https://github.com/samucamg/Vero-Hub" target="_blank" rel="noopener">GitHub</a>
@@ -848,18 +843,17 @@
       });
       renderPool();
 
-      // Tab 2: Layers & OmniRoute Simulator
+      // Tab 2: Layers & Providers Simulator
       let currentLayer = 'vero-rapido';
       let currentProv = 'Google Pool';
       const layerMeta = {
         'vero-rapido': { model: 'gemini-3.5-flash-lite', lat: '190 ms', cost: '$0.00 (Free 1º)', desc: 'Camada de triagem, busca textual e leitura de múltiplos arquivos priorizando contas Free.' },
         'vero-equilibrado': { model: 'gemini-4-hydrogen', lat: '420 ms', cost: '$0.00 (Pool)', desc: 'Camada padrão para testes locais, lint e correções intermediárias com equilíbrio entre velocidade e precisão.' },
         'vero-profundo': { model: 'claude-5-5 / gemini-4-argon', lat: '980 ms', cost: 'Conta PRO', desc: 'Raciocínio arquitetural profundo e auditoria crítica direcionados exclusivamente para contas PRO.' },
-        'vero-fallback': { model: 'deepseek-v3 / omni-auto', lat: '540 ms', cost: 'Contingência', desc: 'Acionada automaticamente após HTTP 429 ou timeout sem interromper a conversa principal.' }
+        'vero-fallback': { model: 'deepseek-v3', lat: '540 ms', cost: 'Contingência', desc: 'Acionada automaticamente após HTTP 429 ou timeout sem interromper a conversa principal.' }
       };
       const provMeta = {
         'Google Pool': { ep: 'http://127.0.0.1:1831/v1 (Google Cloud Code)', sec: 'OAuth + DPAPI', suffix: '' },
-        'OmniRoute': { ep: 'http://localhost:20128/v1 (Selo API)', sec: 'DPAPI Local', suffix: 'via OmniRoute' },
         'OpenRouter': { ep: 'https://openrouter.ai/api/v1 (Selo API)', sec: 'DPAPI Local', suffix: 'via OpenRouter' },
         'Groq': { ep: 'https://api.groq.com/openai/v1 (Selo API)', sec: 'DPAPI Local', suffix: 'via Groq LPU' },
         'DeepSeek': { ep: 'https://api.deepseek.com/v1 (Selo API)', sec: 'DPAPI Local', suffix: 'via DeepSeek API' },

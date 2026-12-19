@@ -208,10 +208,10 @@
         <text x="14" y="60" fill="#F59E0B" font-family="'JetBrains Mono', monospace" font-size="8">0 perda de contexto no chat</text>
       </g>
 
-      <!-- OmniRoute Bridge Mini Badge -->
+      <!-- External providers -->
       <g transform="translate(16, 296)">
         <rect width="198" height="68" rx="8" fill="rgba(16,185,129,0.04)" stroke="rgba(16,185,129,0.2)" />
-        <text x="14" y="20" fill="#34D399" font-family="'Inter', sans-serif" font-size="11" font-weight="700">OMNIRoute &amp; PROVEDORES</text>
+        <text x="14" y="20" fill="#34D399" font-family="'Inter', sans-serif" font-size="11" font-weight="700">PROVEDORES EXTERNOS</text>
         <text x="14" y="34" fill="#E2E8F0" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="600">Tradução /v1/chat/completions</text>
         <text x="14" y="48" fill="#94A3B8" font-family="'Inter', sans-serif" font-size="9">DeepSeek, Groq, Ollama, OpenRouter</text>
         <text x="14" y="60" fill="#34D399" font-family="'JetBrains Mono', monospace" font-size="8">Selo [API] dentro do Antigravity</text>

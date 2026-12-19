@@ -10,7 +10,6 @@
 [![Freeware](https://img.shields.io/badge/License-Freeware_365_Days-00E5FF?style=for-the-badge&logo=shield&logoColor=00E5FF)](https://tutoria.br5.com.br/vero-hub/ativar)
 [![Pool Free & PRO](https://img.shields.io/badge/Quotas-Free_%26_PRO_Pool-8B5CF6?style=for-the-badge&logo=google&logoColor=8B5CF6)](https://samucamg.github.io/Vero-Hub/)
 [![Failover 85%](https://img.shields.io/badge/Failover-85%25_%26_HTTP_429-10B981?style=for-the-badge&logo=fastapi&logoColor=10B981)](https://samucamg.github.io/Vero-Hub/)
-[![OpenAI Bridge](https://img.shields.io/badge/Bridge-OpenAI_%26_OmniRoute-F59E0B?style=for-the-badge&logo=openai&logoColor=F59E0B)](https://github.com/diegosouzapw/OmniRoute)
 [![Windows DPAPI](https://img.shields.io/badge/Security-Local_DPAPI-E11D48?style=for-the-badge&logo=windows&logoColor=E11D48)](../.github/SECURITY.md)
 
 [🇧🇷 Português (Brasil)](../README.md) · [🇺🇸 English](#-why-this-changes-everything) · [📋 Changelog](../CHANGELOG.md)
@@ -34,7 +33,7 @@ With **Vero Hub**, manual account switching and lost context are over:
 - 🔁 **Automatic account switching at 85%:** When an account reaches **85% usage** in a quota group (Gemini or Claude & GPT), upcoming requests route to another account with headroom. If an `HTTP 429` still happens, the call is retried on another account seamlessly.
 - 💰 **Unified quotas (5h and weekly):** Reads real quotas across **5-hour** and **weekly** windows, with live reset countdowns in the dashboard, prioritizing the account that resets soonest.
 - 👑 **Automatic PRO detection:** Paid accounts receive the **PRO** badge and handle exclusive models (Claude 5.5, Gemini 4 Neon, Argon, Carbon). With *"Prefer Free Accounts"*, Flash, Hydrogen, and all 6 **Gemini Helium** variants route to Free accounts first.
-- 🧠 **External models in the same chat & PT/EN/ES dashboard:** Any OpenAI-compatible API (OmniRoute, Google AI Studio, OpenRouter, Groq, DeepSeek, Ollama, LM Studio) appears in the Antigravity picker with an **API** badge, supports **multi-key rotation** with **per-model cooldowns**, and powers the virtual tiers (`vero-rapido`, `vero-equilibrado`, `vero-profundo`, `vero-fallback`).
+- 🧠 **External models in the same chat & PT/EN/ES dashboard:** Any OpenAI-compatible API (Google AI Studio, OpenRouter, Groq, DeepSeek, Ollama, LM Studio) appears in the Antigravity picker with an **API** badge, supports **multi-key rotation** with **per-model cooldowns**, and powers the virtual tiers (`vero-rapido`, `vero-equilibrado`, `vero-profundo`, `vero-fallback`).
 - 🧩 **Claude Code (`/v1/messages`) & Codex (`/v1/responses`):** Local gateway for Claude Code (IDE extension) and Codex (including the `vero` profile and `/v1/codex/models`), plus **Esquadrão Vero** over MCP.
 - 🛡️ **Layer policy (`modelpolicy`) & Privacy Mode:** Configurable per-layer routing rules with local decision telemetry, **Privacy Mode (`P` key)** to mask sensitive info before screen recording, and optional **Cloudflare Tunnel** (Quick Tunnel / Zero Trust).
 
@@ -77,12 +76,6 @@ Per-layer routing rules (`modelpolicy`) are configurable in the dashboard with l
 
 > **Routing note:** the local gateway exposes `/v1/messages` (Anthropic) and `/v1/responses` (Codex) **inbound**. `/v1/chat/completions` is used only **outbound** when translating calls to OpenAI-compatible external providers.
 
-#### <img src="assets/omniroute-logo.png" alt="" width="24" align="center"/> OmniRoute Integration
-1. Install and start **[OmniRoute](https://github.com/diegosouzapw/OmniRoute)** (`http://localhost:20128`) and create an API key.
-2. In the Hub dashboard, click **+ OmniRoute** (name, `OMNI` code, and `http://localhost:20128/v1` endpoint are pre-filled).
-3. Paste the key, click **Salvar**, then **Buscar modelos** (the direct connection test blocks local addresses for security). Tick only the models you want and save.
-4. Restart the Hub: the models appear in the Antigravity picker with the **API** badge.
-
 #### Google AI Studio (Direct API)
 1. Create a key at [aistudio.google.com](https://aistudio.google.com/apikey) and click **+ Google AI Studio** (`GAI` and `https://generativelanguage.googleapis.com/v1beta/openai` are pre-filled).
 2. Paste one or more keys (one per line for automatic rotation and 429 failover), click **Testar conexão**, **Salvar**, then **Buscar modelos**.
@@ -120,9 +113,9 @@ Per-layer routing rules (`modelpolicy`) are configurable in the dashboard with l
 | :---: | :---: |
 | ![Routing](assets/screenshots/dashboard-roteamento.png) | ![Metrics](assets/screenshots/dashboard-metricas.png) |
 
-| Model Selection | OpenAI-Compatible Provider | + OmniRoute in 1 Click |
-| :---: | :---: | :---: |
-| ![Models](assets/screenshots/dashboard-modelos.png) | ![Provider](assets/screenshots/dashboard-provedor-externo.png) | ![OmniRoute](assets/screenshots/dashboard-omniroute.png) |
+| Model Selection | OpenAI-Compatible Provider |
+| :---: | :---: |
+| ![Models](assets/screenshots/dashboard-modelos.png) | ![Provider](assets/screenshots/dashboard-provedor-externo.png) |
 
 ---
 

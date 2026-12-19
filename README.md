@@ -10,7 +10,6 @@
 [![Freeware](https://img.shields.io/badge/Licença-Freeware_365_Dias-00E5FF?style=for-the-badge&logo=shield&logoColor=00E5FF)](https://tutoria.br5.com.br/vero-hub/ativar)
 [![Pool Free & PRO](https://img.shields.io/badge/Cotas-Pool_Free_%26_PRO-8B5CF6?style=for-the-badge&logo=google&logoColor=8B5CF6)](https://samucamg.github.io/Vero-Hub/)
 [![Failover 85%](https://img.shields.io/badge/Failover-85%25_%26_HTTP_429-10B981?style=for-the-badge&logo=fastapi&logoColor=10B981)](https://samucamg.github.io/Vero-Hub/)
-[![OpenAI Bridge](https://img.shields.io/badge/Bridge-OpenAI_%26_OmniRoute-F59E0B?style=for-the-badge&logo=openai&logoColor=F59E0B)](https://github.com/diegosouzapw/OmniRoute)
 [![Windows DPAPI](https://img.shields.io/badge/Segurança-Local_DPAPI-E11D48?style=for-the-badge&logo=windows&logoColor=E11D48)](.github/SECURITY.md)
 
 [🇧🇷 Português (Brasil)](#-por-que-isso-muda-o-jogo) · [🇺🇸 English](README-en.md) · [📋 Changelog](CHANGELOG.md)
@@ -34,7 +33,7 @@ Você troca de conta na mão, reabre, perde o contexto. Com o **Vero Hub** isso 
 - 🔁 **Troca de conta automática aos 85%:** Quando uma conta chega a **85% de uso** num grupo de cota (Gemini ou Claude e GPT), as próximas chamadas vão para outra conta com folga. Se mesmo assim vier um `HTTP 429`, a chamada é repetida em outra conta, sem perder o contexto.
 - 💰 **Cotas unificadas (5h e semanal):** Lê a cota real de cada conta nas janelas de **5 horas** e **semanal**, com contagem regressiva até o reset no painel, usando primeiro a que vai renovar antes.
 - 👑 **Reconhece contas PRO automaticamente:** Contas pagas ganham o selo **PRO** no painel e recebem os modelos exclusivos (Claude 5.5, Gemini 4 Neon, Argon, Carbon). Com a opção *"Preferir Contas Free"*, modelos Flash, Hydrogen e as 6 variantes do **Gemini Helium** vão primeiro para as contas grátis.
-- 🧠 **Modelos externos no mesmo chat e painel PT/EN/ES:** Qualquer API compatível com OpenAI (OmniRoute, Google AI Studio, OpenRouter, Groq, DeepSeek, Ollama, LM Studio) aparece no seletor do Antigravity com o selo **API**, com suporte a **múltiplas chaves** e **cooldown isolado por modelo**, podendo rodar nas camadas `vero-rapido`, `vero-equilibrado`, `vero-profundo` e `vero-fallback`.
+- 🧠 **Modelos externos no mesmo chat e painel PT/EN/ES:** Qualquer API compatível com OpenAI (Google AI Studio, OpenRouter, Groq, DeepSeek, Ollama, LM Studio) aparece no seletor do Antigravity com o selo **API**, com suporte a **múltiplas chaves** e **cooldown isolado por modelo**, podendo rodar nas camadas `vero-rapido`, `vero-equilibrado`, `vero-profundo` e `vero-fallback`.
 - 🧩 **Claude Code (`/v1/messages`) e Codex (`/v1/responses`):** O Hub também atua como gateway local para o Claude Code (extensão da IDE) e para o Codex (incluindo perfil `vero` e `/v1/codex/models`), além de expor o **Esquadrão Vero** via MCP.
 - 🛡️ **Política por camada (`modelpolicy`) e Privacy Mode:** Regras configuráveis por camada com telemetria local de decisões, **Privacy Mode (tecla `P`)** para ocultar dados sensíveis antes de gravar a tela e **Túnel Cloudflare** opcional (Quick Tunnel ou Zero Trust).
 
@@ -76,7 +75,7 @@ Você troca de conta na mão, reabre, perde o contexto. Com o **Vero Hub** isso 
   🧲 Vero Hub
           │
           ├─ gateway local (entrada)       → 🔌 /v1/messages (Claude Code) e /v1/responses (Codex)
-          ├─ modelo externo (selo API)     → 🌐 na saída, traduz para /v1/chat/completions (OmniRoute, Google AI Studio, local...)
+          ├─ modelo externo (selo API)     → 🌐 na saída, traduz para /v1/chat/completions (Google AI Studio, local...)
           │
           │  modelo Google: avalia o grupo de cota (Gemini | Claude e GPT) e o tipo da conta (PRO | Free)
           ├─ grupo ≥ 80% na conta        → 🔔 alerta no painel
@@ -88,7 +87,7 @@ Você troca de conta na mão, reabre, perde o contexto. Com o **Vero Hub** isso 
   ☁️ Google Cloud Code
 ```
 
-### Camadas de Subagentes & Ponte OmniRoute
+### Camadas de Subagentes & Modelos Externos
 
 <p align="center">
   <img src="assets/brand/antigravity-bridge.webp" alt="Ponte Antigravity para Modelos Externos e Subagentes" width="100%">
@@ -111,12 +110,6 @@ As regras de roteamento por camada (`modelpolicy`) ficam configuráveis no paine
 - **Codex (`/v1/responses`):** Use o botão **"Configurar Codex"** no painel ou `vero-hub codex-setup --agents --instructions` para registrar o Hub no `config.toml` (mantendo seu login ChatGPT), criar o perfil `vero`, configurar o Esquadrão Vero via MCP e adicionar os subagentes por camada.
 
 > **Nota sobre rotas:** o gateway local expõe `/v1/messages` (Anthropic) e `/v1/responses` (Codex) na **entrada**. O endpoint `/v1/chat/completions` é usado apenas na **saída**, ao traduzir chamadas para provedores externos compatíveis com OpenAI.
-
-#### <img src="docs/assets/omniroute-logo.png" alt="" width="24" align="center"/> Integração com OmniRoute
-1. Instale e abra o **[OmniRoute](https://github.com/diegosouzapw/OmniRoute)** (`http://localhost:20128`) e gere uma API key.
-2. No painel do Hub, clique em **+ OmniRoute** (nome, sigla `OMNI` e endpoint `http://localhost:20128/v1` já vêm preenchidos).
-3. Cole a chave, clique em **Salvar** e depois em **Buscar modelos** (o teste de conexão direto bloqueia endereços locais por segurança). Marque apenas os desejados e salve.
-4. Reinicie o Hub: os modelos aparecem no seletor do Antigravity com o selo **API**.
 
 #### Google AI Studio (API direta)
 1. Gere uma chave em [aistudio.google.com](https://aistudio.google.com/apikey) e clique em **+ Google AI Studio** no painel (`GAI` e `https://generativelanguage.googleapis.com/v1beta/openai` vêm preenchidos).
@@ -155,9 +148,9 @@ As regras de roteamento por camada (`modelpolicy`) ficam configuráveis no paine
 | :---: | :---: |
 | ![Roteamento](docs/assets/screenshots/dashboard-roteamento.png) | ![Métricas](docs/assets/screenshots/dashboard-metricas.png) |
 
-| Seleção de Modelos | Provedor OpenAI-Compatível | + OmniRoute em 1 Clique |
-| :---: | :---: | :---: |
-| ![Modelos](docs/assets/screenshots/dashboard-modelos.png) | ![Provedor](docs/assets/screenshots/dashboard-provedor-externo.png) | ![OmniRoute](docs/assets/screenshots/dashboard-omniroute.png) |
+| Seleção de Modelos | Provedor OpenAI-Compatível |
+| :---: | :---: |
+| ![Modelos](docs/assets/screenshots/dashboard-modelos.png) | ![Provedor](docs/assets/screenshots/dashboard-provedor-externo.png) |
 
 ---
 
