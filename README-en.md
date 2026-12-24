@@ -6,15 +6,16 @@
   <img src="assets/brand/banner-hero.webp" alt="Vero Hub Banner" width="100%">
 </p>
 
-[![Download v0.5.0](https://img.shields.io/github/v/release/samucamg/Vero-Hub?style=for-the-badge&label=Download%20Windows&color=0ea5e9)](https://github.com/samucamg/Vero-Hub/releases/latest)
+[![Download v0.5.0](https://img.shields.io/github/v/release/samucamg/Vero-Hub?style=for-the-badge&label=Download%20Windows%20%7C%20Linux%20%7C%20macOS&color=0ea5e9)](https://github.com/samucamg/Vero-Hub/releases)
+[![Linux & macOS Preview](https://img.shields.io/badge/Linux_%26_macOS_Preview-v0.5.1--unix.1-f59e0b?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/samucamg/Vero-Hub/releases/tag/v0.5.1-unix.1)
 [![Freeware](https://img.shields.io/badge/License-Freeware_365_Days-00E5FF?style=for-the-badge&logo=shield&logoColor=00E5FF)](https://tutoria.br5.com.br/vero-hub/ativar)
 [![Pool Free & PRO](https://img.shields.io/badge/Quotas-Free_%26_PRO_Pool-8B5CF6?style=for-the-badge&logo=google&logoColor=8B5CF6)](https://samucamg.github.io/Vero-Hub/)
 [![Failover 85%](https://img.shields.io/badge/Failover-85%25_%26_HTTP_429-10B981?style=for-the-badge&logo=fastapi&logoColor=10B981)](https://samucamg.github.io/Vero-Hub/)
-[![Windows DPAPI](https://img.shields.io/badge/Security-Local_DPAPI-E11D48?style=for-the-badge&logo=windows&logoColor=E11D48)](.github/SECURITY.md)
+[![Local Security](https://img.shields.io/badge/Security-100%25_Local-E11D48?style=for-the-badge&logo=shield&logoColor=E11D48)](.github/SECURITY.md)
 
 [🇧🇷 Português (Brasil)](README.md) · [🇺🇸 English](#-why-this-changes-everything) · [📋 Changelog](CHANGELOG.md)
 
-[⬇️ **Download v0.5.0 (Windows)**](https://github.com/samucamg/Vero-Hub/releases/latest) &nbsp;·&nbsp; [🌐 **Official Site & Lessons**](https://verohub.br5.com.br/) &nbsp;·&nbsp; [🚀 **Interactive Simulator**](https://samucamg.github.io/Vero-Hub/) &nbsp;·&nbsp; [🔑 **Activate Free License**](https://tutoria.br5.com.br/vero-hub/ativar)
+[⬇️ **Download v0.5.0 (Windows)**](https://github.com/samucamg/Vero-Hub/releases/latest) &nbsp;·&nbsp; [🐧🍎 **Linux & macOS Preview (v0.5.1-unix.1)**](https://github.com/samucamg/Vero-Hub/releases/tag/v0.5.1-unix.1) &nbsp;·&nbsp; [🌐 **Official Site & Lessons**](https://verohub.br5.com.br/) &nbsp;·&nbsp; [🚀 **Interactive Simulator**](https://samucamg.github.io/Vero-Hub/) &nbsp;·&nbsp; [🔑 **Activate Free License**](https://tutoria.br5.com.br/vero-hub/ativar)
 
 </div>
 
@@ -83,7 +84,9 @@ Per-layer routing rules (`modelpolicy`) are configurable in the dashboard with l
 
 ---
 
-## 📦 Windows Installation (3 steps, no admin)
+## 📦 Installation (Windows, Linux & macOS)
+
+### 🪟 Windows — stable v0.5.0 (3 steps, no admin)
 
 <p align="center">
   <img src="assets/sims/install-flow.svg" alt="3-Step Windows Installation with DPAPI" width="100%">
@@ -95,11 +98,31 @@ Per-layer routing rules (`modelpolicy`) are configurable in the dashboard with l
 
 > **Requirement:** **Google Antigravity 2.0** (app/CLI) or **Antigravity IDE** installed. For optional Cloudflare Tunnels (1-click Quick Tunnel or Zero Trust): `winget install --id Cloudflare.cloudflared`.
 
+### 🐧🍎 Linux & macOS — CLI & gateway preview (v0.5.1-unix.1)
+
+| OS | Asset ([`v0.5.1-unix.1` preview](https://github.com/samucamg/Vero-Hub/releases/tag/v0.5.1-unix.1)) |
+| :--- | :--- |
+| Linux x64 (Intel or AMD) | `vero-hub-v0.5.1-unix.1-linux-amd64.tar.gz` |
+| macOS Apple Silicon (M1–M4) | `vero-hub-v0.5.1-unix.1-darwin-arm64.tar.gz` |
+| macOS Intel | `vero-hub-v0.5.1-unix.1-darwin-amd64.tar.gz` |
+
+1. **Download** the archive for your OS and `SHA256SUMS` from the [Linux & macOS preview (`v0.5.1-unix.1`)](https://github.com/samucamg/Vero-Hub/releases/tag/v0.5.1-unix.1). Verify SHA-256 with `sha256sum FILE_NAME` (Linux) or `shasum -a 256 FILE_NAME` (macOS).
+2. **Extract** the archive, open a terminal inside the extracted folder, and install without `sudo`:
+
+```sh
+sh install.sh
+~/.local/bin/vero-hub serve --no-auto-import --port 1831
+```
+
+3. Open the dashboard at `http://127.0.0.1:1831`. Press `Ctrl+C` to stop. Run `sh uninstall.sh` from the extracted folder to remove the binary while keeping your data.
+
+> **Preview limits:** This CLI and gateway preview **excludes the Antigravity shim**. Desktop integration, full Google sign-in, and live provider failover still need validation. External provider keys are stored in plaintext with file mode `0600`. macOS builds lack Developer ID signing and notarization and may be blocked by Gatekeeper until manually allowed.
+
 ### 🔑 Free License (14d → 365d → basic) & Local Security
 - **14-day initial trial:** Full features unlocked automatically upon install.
 - **After trial:** Activate a **free 365-day license** (free renewal) at [tutoria.br5.com.br/vero-hub/ativar](https://tutoria.br5.com.br/vero-hub/ativar).
 - **Basic mode (no license):** 1 active account, no auto-switching, 1 external model, and **Esquadrão Vero disabled**.
-- **Privacy & Privacy Mode:** OAuth2 + PKCE Google login, API keys encrypted locally via Windows **DPAPI**, **zero telemetry**, and **Privacy Mode (`P` key)** to hide sensitive info before screen recording.
+- **Privacy & Privacy Mode:** OAuth2 + PKCE Google login, API keys protected locally (**DPAPI** on Windows; file mode `0600` on Linux and macOS), **zero telemetry**, and **Privacy Mode (`P` key)** to hide sensitive info before screen recording.
 
 ---
 

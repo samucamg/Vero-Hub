@@ -6,15 +6,16 @@
   <img src="assets/brand/banner-hero.webp" alt="Vero Hub Banner" width="100%">
 </p>
 
-[![Download v0.5.0](https://img.shields.io/github/v/release/samucamg/Vero-Hub?style=for-the-badge&label=Baixar%20Windows&color=0ea5e9)](https://github.com/samucamg/Vero-Hub/releases/latest)
+[![Download v0.5.0](https://img.shields.io/github/v/release/samucamg/Vero-Hub?style=for-the-badge&label=Baixar%20Windows%20%7C%20Linux%20%7C%20macOS&color=0ea5e9)](https://github.com/samucamg/Vero-Hub/releases)
+[![Prévia Linux & macOS](https://img.shields.io/badge/Pr%C3%A9via_Linux_%26_macOS-v0.5.1--unix.1-f59e0b?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/samucamg/Vero-Hub/releases/tag/v0.5.1-unix.1)
 [![Freeware](https://img.shields.io/badge/Licença-Freeware_365_Dias-00E5FF?style=for-the-badge&logo=shield&logoColor=00E5FF)](https://tutoria.br5.com.br/vero-hub/ativar)
 [![Pool Free & PRO](https://img.shields.io/badge/Cotas-Pool_Free_%26_PRO-8B5CF6?style=for-the-badge&logo=google&logoColor=8B5CF6)](https://samucamg.github.io/Vero-Hub/)
 [![Failover 85%](https://img.shields.io/badge/Failover-85%25_%26_HTTP_429-10B981?style=for-the-badge&logo=fastapi&logoColor=10B981)](https://samucamg.github.io/Vero-Hub/)
-[![Windows DPAPI](https://img.shields.io/badge/Segurança-Local_DPAPI-E11D48?style=for-the-badge&logo=windows&logoColor=E11D48)](.github/SECURITY.md)
+[![Segurança Local](https://img.shields.io/badge/Segurança-100%25_Local-E11D48?style=for-the-badge&logo=shield&logoColor=E11D48)](.github/SECURITY.md)
 
 [🇧🇷 Português (Brasil)](#-por-que-isso-muda-o-jogo) · [🇺🇸 English](README-en.md) · [📋 Changelog](CHANGELOG.md)
 
-[⬇️ **Baixar v0.5.0 (Windows)**](https://github.com/samucamg/Vero-Hub/releases/latest) &nbsp;·&nbsp; [🌐 **Site Oficial & Trilha**](https://verohub.br5.com.br/) &nbsp;·&nbsp; [🚀 **Simulador Interativo**](https://samucamg.github.io/Vero-Hub/) &nbsp;·&nbsp; [🔑 **Ativar Licença Grátis**](https://tutoria.br5.com.br/vero-hub/ativar)
+[⬇️ **Baixar v0.5.0 (Windows)**](https://github.com/samucamg/Vero-Hub/releases/latest) &nbsp;·&nbsp; [🐧🍎 **Prévia Linux & macOS (v0.5.1-unix.1)**](https://github.com/samucamg/Vero-Hub/releases/tag/v0.5.1-unix.1) &nbsp;·&nbsp; [🌐 **Site Oficial & Trilha**](https://verohub.br5.com.br/) &nbsp;·&nbsp; [🚀 **Simulador Interativo**](https://samucamg.github.io/Vero-Hub/) &nbsp;·&nbsp; [🔑 **Ativar Licença Grátis**](https://tutoria.br5.com.br/vero-hub/ativar)
 
 </div>
 
@@ -56,7 +57,7 @@ Você troca de conta na mão, reabre, perde o contexto. Com o **Vero Hub** isso 
 | Detecta conta **PRO** e direciona os modelos certos | ❌ | ✅ |
 | Modelos externos (OpenAI-compatível) **no mesmo chat**, como subagentes | ❌ | ✅ |
 | Funciona com Antigravity 2.0 (app/CLI) **e** Antigravity IDE | depende | ✅ |
-| Contas, tokens e chaves só no seu computador (DPAPI) | varia | ✅ sem servidor no meio |
+| Contas, tokens e chaves só no seu computador (DPAPI no Windows · 0600 no Linux/macOS) | varia | ✅ sem servidor no meio |
 
 ---
 
@@ -118,7 +119,9 @@ As regras de roteamento por camada (`modelpolicy`) ficam configuráveis no paine
 
 ---
 
-## 📦 Instalação no Windows (3 passos, sem admin)
+## 📦 Instalação (Windows, Linux e macOS)
+
+### 🪟 Windows — versão estável v0.5.0 (3 passos, sem admin)
 
 <p align="center">
   <img src="assets/sims/install-flow.svg" alt="Fluxo de Instalação Windows em 3 Passos com DPAPI" width="100%">
@@ -130,11 +133,31 @@ As regras de roteamento por camada (`modelpolicy`) ficam configuráveis no paine
 
 > **Requisito:** Ter o **Google Antigravity 2.0** (app/CLI) ou a **Antigravity IDE** instalado. Para túneis Cloudflare opcionais (Quick Tunnel em 1 clique ou Zero Trust): `winget install --id Cloudflare.cloudflared`.
 
+### 🐧🍎 Linux e macOS — prévia da CLI e do gateway (v0.5.1-unix.1)
+
+| Sistema | Arquivo em Assets ([Prévia `v0.5.1-unix.1`](https://github.com/samucamg/Vero-Hub/releases/tag/v0.5.1-unix.1)) |
+| :--- | :--- |
+| Linux x64 (Intel ou AMD) | `vero-hub-v0.5.1-unix.1-linux-amd64.tar.gz` |
+| macOS Apple Silicon (M1–M4) | `vero-hub-v0.5.1-unix.1-darwin-arm64.tar.gz` |
+| macOS Intel | `vero-hub-v0.5.1-unix.1-darwin-amd64.tar.gz` |
+
+1. **Baixe** o pacote do seu sistema e `SHA256SUMS` na página da [Prévia Linux & macOS (`v0.5.1-unix.1`)](https://github.com/samucamg/Vero-Hub/releases/tag/v0.5.1-unix.1). Confira o SHA-256 com `sha256sum NOME_DO_ARQUIVO` (Linux) ou `shasum -a 256 NOME_DO_ARQUIVO` (macOS).
+2. **Extraia** o pacote, abra o terminal na pasta extraída e instale sem `sudo`:
+
+```sh
+sh install.sh
+~/.local/bin/vero-hub serve --no-auto-import --port 1831
+```
+
+3. Abra o painel em `http://127.0.0.1:1831`. Para encerrar, pressione `Ctrl+C`. Para remover o executável (preservando contas e dados), rode `sh uninstall.sh` na pasta extraída.
+
+> **Limites da prévia:** Esta prévia inclui a CLI, o painel web local e o gateway, **sem o shim do Antigravity**. A integração gráfica, o login Google completo e o failover com provedores reais ainda precisam de validação. As chaves de provedores externos ficam em texto simples em arquivo com permissão `0600`. No macOS, os binários ainda não têm assinatura Developer ID nem notarização (o Gatekeeper pode bloquear até liberação manual).
+
 ### 🔑 Licença Grátis (14d → 365d → básico) & Segurança Local
 - **14 dias iniciais de teste:** Todos os recursos liberados automaticamente na instalação.
 - **Depois do teste:** Ative sua **licença grátis de 365 dias** (renovação também gratuita) em [tutoria.br5.com.br/vero-hub/ativar](https://tutoria.br5.com.br/vero-hub/ativar).
 - **Modo básico (sem licença):** 1 conta ativa, sem troca automática, 1 modelo externo e **Esquadrão Vero desligado**.
-- **Privacidade & Privacy Mode:** Login Google via OAuth2 + PKCE, chaves criptografadas com **DPAPI** no Windows, **zero telemetria** e **Privacy Mode (tecla `P`)** para ocultar dados sensíveis no painel antes de gravar a tela.
+- **Privacidade & Privacy Mode:** Login Google via OAuth2 + PKCE, chaves protegidas localmente (**DPAPI** no Windows; arquivo com permissão `0600` no Linux e macOS), **zero telemetria** e **Privacy Mode (tecla `P`)** para ocultar dados sensíveis no painel antes de gravar a tela.
 
 ---
 
