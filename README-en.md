@@ -49,6 +49,30 @@ With **Vero Hub**, manual account switching and lost context are over:
 
 ---
 
+## Why use Vero Hub if I already use OmniRoute or 9Router?
+
+If you want to bring providers together and choose which model takes over when another fails, [OmniRoute](https://github.com/cheaper-inference/OmniRoute) or [9Router](https://github.com/decolua/9router) may already cover your needs. Vero Hub helps you **choose who answers in the chat and who works in parallel**.
+
+Say Gemini has proposed a fix and you want a second opinion. In **Antigravity**, you can continue the conversation with an external model you selected in the dashboard. Those models appear alongside native models in the picker, with a provider label and an **API** badge. For requests using Google accounts, the Hub tracks quotas across Free and PRO accounts and can switch accounts before a quota runs out.
+
+Want to **keep Gemini in charge**? With **Esquadrão Vero** connected over MCP, try this request in the same chat.
+
+> Ask one agent to investigate the cause of the bug and another to check whether the tests cover it. Give me one report and leave the files unchanged.
+
+In the dashboard, you choose the models behind tiers such as `vero-rapido` and `vero-profundo`. You can change the model that reviews code without rewriting your request. During the trial or with an active license, up to six subagents can work in parallel using their own tools in the folder you authorize. You control file edits and command execution separately.
+
+In **Codex**, the `vero` profile adds external models and tiers to the picker and keeps your ChatGPT login. For the **Claude Code extension in Antigravity IDE on Windows**, select **Configure Claude Code** in the dashboard, reload the window and start a new session. Look for Vero Hub options in `/model`. In either client, you can also connect Esquadrão Vero over MCP and request a review without switching your main model.
+
+### Can I use an aggregator with Vero Hub?
+
+**Yes. You can keep your providers, keys and routing rules in OmniRoute.** Suppose you have a combo called `review` that tries your preferred model first and falls back to another. If the combo appears in OmniRoute’s catalog and supports the chat API, you can select it in Vero Hub. Keep the same combo ID and you can change the fallback in OmniRoute without reconfiguring your editor.
+
+With OmniRoute running, click **+ New provider** in Vero Hub. Enter the API base URL (for example, `http://localhost:20128/v1`) and the aggregator key if required. Under **Models in the picker**, click **Fetch models**, select `review` and save. To delegate tasks to the combo, also enable it in **Esquadrão Vero**.
+
+You can still manage routes through OmniRoute’s dashboard and MCP server, and delegate project work through Esquadrão Vero’s MCP server. The Hub sends external requests through `/v1/chat/completions`, where OmniRoute applies the rules supported by that route. For subagents, choose models that support tool calls. Provider costs and limits still apply.
+
+---
+
 ## ⚡ Automatic Failover & Subagent Layers
 
 <p align="center">

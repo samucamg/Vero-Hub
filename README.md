@@ -61,6 +61,30 @@ Você troca de conta na mão, reabre, perde o contexto. Com o **Vero Hub** isso 
 
 ---
 
+## Por que usar o Vero Hub se já tenho OmniRoute ou 9Router?
+
+Se você quer reunir provedores e definir qual modelo assume quando outro falha, o [OmniRoute](https://github.com/cheaper-inference/OmniRoute) ou o [9Router](https://github.com/decolua/9router) já podem resolver. O ganho do Vero Hub aparece quando você quer **escolher quem responde no chat e quem trabalha em paralelo**.
+
+Imagine que o Gemini propôs uma correção e você quer uma segunda opinião. No **Antigravity**, você pode continuar a conversa com um dos modelos externos que marcou no painel. Eles aparecem no próprio seletor, ao lado dos modelos nativos, com a sigla do provedor e o selo **API**. Para as chamadas do Google, o Hub acompanha as cotas Free e PRO e pode trocar para outra conta disponível antes de atingir o limite.
+
+Quer **manter o Gemini no comando**? Com o **Esquadrão Vero** conectado via MCP, experimente este pedido no mesmo chat.
+
+> Peça a um agente que investigue a causa do erro e a outro que confira se os testes cobrem esse caso. Traga um único relatório, sem alterar os arquivos.
+
+No painel, você escolhe quais modelos vão trabalhar nas camadas **Vero Rápido** e **Vero Profundo**, por exemplo. Assim, pode trocar o modelo que revisa o código sem mudar o pedido que faz no chat. O Esquadrão usa ferramentas próprias na pasta autorizada e pode reunir até seis subagentes em paralelo durante o teste ou com licença ativa. Você controla separadamente a edição de arquivos e a execução de comandos.
+
+No **Codex**, o perfil `vero` leva os modelos externos e as camadas ao seletor e preserva seu login do ChatGPT. Na **extensão Claude Code da Antigravity IDE no Windows**, use **Configurar Claude Code** no painel, recarregue a janela e abra uma nova sessão. As opções do Vero Hub aparecem em `/model`. Nos dois clientes, você também pode conectar o Esquadrão via MCP e pedir uma revisão sem trocar o modelo principal.
+
+### Posso usar algum agregador com o Vero Hub?
+
+**Sim. Você pode manter seus provedores, chaves e regras no OmniRoute.** Imagine um combo chamado `revisao` que tenta primeiro o seu modelo preferido e usa outro como reserva. Se o combo aparecer no catálogo do OmniRoute e aceitar a API de chat, você pode selecioná-lo no Vero Hub. Mantendo o mesmo identificador, você pode mudar a reserva no OmniRoute sem reconfigurar o editor.
+
+Com o OmniRoute em execução, clique em **+ Novo provedor** no Vero Hub e informe a URL da API (por exemplo, `http://localhost:20128/v1`) e a chave do agregador, se exigida. Em **Modelos no seletor**, clique em **Buscar modelos**, marque `revisao` e salve. Para delegar tarefas ao combo, habilite-o também no **Esquadrão Vero**.
+
+Você continua usando o painel e o MCP do OmniRoute para administrar as rotas e o MCP do Esquadrão para delegar o trabalho no projeto. O Hub envia as chamadas externas por `/v1/chat/completions`, e o OmniRoute aplica as regras compatíveis com essa rota. Para usar subagentes, escolha modelos que aceitem chamadas de ferramentas. Os custos e limites dos provedores continuam valendo.
+
+---
+
 ## ⚡ Failover Automático & Camadas de Subagentes
 
 <p align="center">
